@@ -1,6 +1,8 @@
 # Creating a Module
 The README provides basic details on how to create a module, and links to other modules that have been created. This page goes more in-depth and explains what each section is specifically doing.
 
+_This application is still under heavy design and module creation and maintenance will change heavily at times. I (VolcanicArts) will update all modules when breaking changes occur to keep them working, but keep in mind that if you're working on a module update you will need to keep your branch up-to-date with the latest changes._
+
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
