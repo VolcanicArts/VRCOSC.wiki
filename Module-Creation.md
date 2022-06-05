@@ -33,7 +33,7 @@ A customisable description of your module. Keep this short, it gets displayed on
 Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
 
 ### DeltaUpdate
-This changes the duration between `OnUpdate()` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate()` make sure to set this to a sensible number that corresponds to what your module is doing.
+This changes the duration between `OnUpdate()` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate()` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
 
 ### Colour
 This is purely for GUI purposes, and is the colour that gets displayed. This can be any colour you like, though having it correspond to what your module is doing is preferred (for example, the Spotify module is Spotify green). Darker colours work better, though any colour can be used and darkened. The `Colour4` class or `VRCOSCColour` should be used here.
@@ -77,3 +77,14 @@ Finally you define the default value of the setting. This _must_ be set, even if
 ### Parameters
 A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
+# Section 3 - Events
+All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each even can be accessed by overriding the base method.
+
+### OnStart
+The OnStart event occurs whenever the run button is pressed. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
+
+### OnUpdate
+The OnUpdate event occurs once when the module is started, and then x amount of time later, on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
+
+### OnStop
+The OnStop event occurs when a user presses the escape key to stop the running of all modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in OnStart)
