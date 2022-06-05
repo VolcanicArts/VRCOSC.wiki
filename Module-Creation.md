@@ -51,7 +51,7 @@ Attributes get stored locally on a user's machine under their keys. There are a 
 - If a key is changed or removed, the user's value for the previous key is deleted
 - If a new key is added, the default setting will be used and saved
 
-To create attributes, you must override the `CreateAttributes()` method. Below is an example take from the HypeRate module
+To create attributes, you must override the `CreateAttributes()` method. Below is an example taken from the HypeRate module
 
 ```c#
     public override void CreateAttributes()
