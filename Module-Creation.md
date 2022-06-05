@@ -41,3 +41,37 @@ For grouping your module. This is more for organisation than anything else, but 
 
 ### Experimental
 This shouldn't really be touched by anyone that is PRing a new module. It simply defines if a module is deemed experimental. However, new modules that haven't been extensively tested or don't have a defined purpose will usually have `Experimental` set to true, so you can set that to true if you wish.
+
+# Section 2 - Attributes
+Attributes of a module are the settings and outgoing parameters. They allow the user to customise any settings you require for your module, as well as the destination of outgoing OSC parameters.
+
+Attributes get stored locally on a user's machine under their keys. There are a few notes on how the storage works:
+- If a key is changed or removed, the user's value for the previous key is deleted
+- If a new key is added, the default setting will be used and saved
+
+To create attributes, you must override the `CreateAttributes()` method. Below is an example take from the HypeRate module
+
+```c#
+    public override void CreateAttributes()
+    {
+        CreateSetting(HypeRateSettings.Id, "HypeRate ID", "Your HypeRate ID given on your device", string.Empty);
+        CreateSetting(HypeRateSettings.APIKey, "API Key", "Your API key from HypeRate", string.Empty);
+
+        CreateParameter(HypeRateParameter.HeartrateEnabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
+        CreateParameter(HypeRateParameter.HeartrateNormalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
+        CreateParameter(HypeRateParameter.HeartrateUnits, "Heartrate Units", "The units value of the heartrate value", "/avatar/parameters/HeartrateUnits");
+        CreateParameter(HypeRateParameter.HeartrateTens, "Heartrate Tens", "The tens value of the heartrate value", "/avatar/parameters/HeartrateTens");
+        CreateParameter(HypeRateParameter.HeartrateHundreds, "Heartrate Hundreds", "The hundreds value of the heartrate value", "/avatar/parameters/HeartrateHundreds");
+    }
+```
+
+### Settings
+A setting requires an Enum as a key. This can be any Enum, however it's recommended you create an Enum along the lines of `[ModuleName]Setting` to keep things organised.
+
+Following that is the display name and description of the setting. These are cosmetic and only serve the purpose of describing what the setting does to the user. You have more space with the description that in the module metadata so this can be more in-depth.
+
+Finally you define the default value of the setting. This _must_ be set, even if it's an empty string, or a false bool, as this tells the data manager what type the setting is.
+
+### Parameters
+A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
+
