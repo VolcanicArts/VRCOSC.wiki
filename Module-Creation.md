@@ -51,20 +51,23 @@ Attributes get stored locally on a user's machine under their keys. There are a 
 - If a key is changed or removed, the user's value for the previous key is deleted
 - If a new key is added, the default setting will be used and saved
 
-To create attributes, you must override the `CreateAttributes()` method. Below is an example taken from the HypeRate module
+To create attributes, you must override the `Settings` and `OutputParameters` properties. Below is an example taken from the HypeRate module.
 
 ```c#
-    public override void CreateAttributes()
-    {
-        CreateSetting(HypeRateSettings.Id, "HypeRate ID", "Your HypeRate ID given on your device", string.Empty);
-        CreateSetting(HypeRateSettings.APIKey, "API Key", "Your API key from HypeRate", string.Empty);
+protected override IReadOnlyDictionary<Enum, (string, string, object)> Settings => new Dictionary<Enum, (string, string, object)>
+{
+    { HypeRateSettings.Id, ("HypeRate ID", "Your HypeRate ID given on your device", string.Empty) },
+    { HypeRateSettings.APIKey, ("API Key", "Your API key from HypeRate", string.Empty) }
+};
 
-        CreateParameter(HypeRateParameter.HeartrateEnabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
-        CreateParameter(HypeRateParameter.HeartrateNormalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
-        CreateParameter(HypeRateParameter.HeartrateUnits, "Heartrate Units", "The units value of the heartrate value", "/avatar/parameters/HeartrateUnits");
-        CreateParameter(HypeRateParameter.HeartrateTens, "Heartrate Tens", "The tens value of the heartrate value", "/avatar/parameters/HeartrateTens");
-        CreateParameter(HypeRateParameter.HeartrateHundreds, "Heartrate Hundreds", "The hundreds value of the heartrate value", "/avatar/parameters/HeartrateHundreds");
-    }
+protected override IReadOnlyDictionary<Enum, (string, string, string)> OutputParameters => new Dictionary<Enum, (string, string, string)>
+{
+    { HypeRateParameter.HeartrateEnabled, ("Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled") },
+    { HypeRateParameter.HeartrateNormalised, ("Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised") },
+    { HypeRateParameter.HeartrateUnits, ("Heartrate Units", "The units value of the heartrate value", "/avatar/parameters/HeartrateUnits") },
+    { HypeRateParameter.HeartrateTens, ("Heartrate Tens", "The tens value of the heartrate value", "/avatar/parameters/HeartrateTens") },
+    { HypeRateParameter.HeartrateHundreds, ("Heartrate Hundreds", "The hundreds value of the heartrate value", "/avatar/parameters/HeartrateHundreds") }
+};
 ```
 
 ### Settings
