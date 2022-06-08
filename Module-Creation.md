@@ -54,8 +54,7 @@ To create attributes, you must override the `Settings` and `OutputParameters` pr
 ```c#
     protected override Dictionary<Enum, (string, string, object)> Settings => new()
     {
-        { HypeRateSettings.Id, ("HypeRate ID", "Your HypeRate ID given on your device", string.Empty) },
-        { HypeRateSettings.APIKey, ("API Key", "Your API key from HypeRate", string.Empty) }
+        { HypeRateSettings.Id, ("HypeRate ID", "Your HypeRate ID given on your device", string.Empty) }
     };
 
     protected override Dictionary<Enum, (string, string, string)> OutputParameters => new()
