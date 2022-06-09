@@ -77,6 +77,14 @@ Finally you define the default value of the setting. This _must_ be set, even if
 ### Settings Retrieval
 You can access settings by calling the `GetSettingAs<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
 
+Setting retrieval can can also be useful for metadata.
+
+For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
+
+```c#
+public override double DeltaUpdate => GetSettingAs<bool>(ClockSettings.SmoothSecond) ? 50d : 1000d;
+```
+
 ### Parameters
 A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
