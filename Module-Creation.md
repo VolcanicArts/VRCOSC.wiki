@@ -34,7 +34,7 @@ Your name. Can be your real name, online pseudonym, though we suggest it be your
 The tags your module is associated with. This is used for searching purposes alongside your module's name
 
 ### DeltaUpdate
-This changes the duration between `OnUpdate()` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate()` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
+This changes the duration between `Update()` calls. When set to positive infinity, update calls are disabled, so if you're using `Update()` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
 
 ### Colour
 This is purely for GUI purposes, and is the colour that gets displayed. This can be any colour you like, though having it correspond to what your module is doing is preferred (for example, the Spotify module is Spotify green). Darker colours work better, though any colour can be used and darkened. The `Colour4` class or `VRCOSCColour` should be used here.
@@ -50,7 +50,7 @@ Attributes get stored locally on a user's machine under their keys. There are a 
 - If a new key is added, the default setting will be used
 - If a user hasn't changed the default value of a setting, and you change the default value, it will reflect on their end
 
-To create attributes, you must call CreateSetting() and CreateOutputParameter() inside the CreateAttributes() method. Below is an example taken from the HypeRate module.
+To create attributes, you must call `CreateSetting()` and `CreateOutputParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
 
 ```c#
     public override void CreateAttributes()
