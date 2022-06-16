@@ -1,6 +1,9 @@
 # Creating a Module
 _This application is still under heavy design and module creation and maintenance will change heavily at times. I (VolcanicArts) will update all modules when breaking changes occur to keep them working, but keep in mind that if you're working on a module update you will need to keep your branch up-to-date with the latest changes._
 
+# Notes
+Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `Start()` event.
+
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
@@ -70,7 +73,7 @@ A setting requires an Enum as a key. This can be any Enum, however it's recommen
 
 Following that is the display name and description of the setting. These are cosmetic and only serve the purpose of describing what the setting does to the user. You have more space with the description that in the module metadata so this can be more in-depth.
 
-Finally you define the default value of the setting. This _must_ be set, even if it's an empty string, or a false bool, as this tells the data manager what type the setting is.
+Finally you define the default value of the setting. This _must_ be set, even if it's an empty string, or a false bool, as this tells the module what type the setting is.
 
 ### Settings Retrieval
 You can access settings by calling the `GetSetting<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
@@ -83,17 +86,23 @@ For example, `DeltaUpdate` can be changed using settings as that property is rea
     public override double DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
 ```
 
+You could also set delta update directly from an integer setting if you wanted the user to have complete customisation.
+
+```c#
+    public override double DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
+```
+
 ### Parameters
 A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutputParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
 # Section 3 - Events
-All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each even can be accessed by overriding the base method.
+All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
 
 ### Start
 The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
 
 ### Update
-The Update event occurs once when the module is started, and then x amount of time later, on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
+The Update event occurs once right after the module is started, and then x amount of time later on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
 
 ### Stop
 The Stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start)
