@@ -48,7 +48,7 @@ Attributes of a module are the settings and outgoing parameters. They allow the 
 Attributes get stored locally on a user's machine under their keys. There are a few notes on how the storage works:
 - If a key is changed or removed, the user's value for the previous key is deleted
 - If a new key is added, the default setting will be used
-- If a user hasn't changed the default value of a setting, and you change the default value, it will reflect on their end
+- If a user hasn't changed the default value of an attribute, and you change the default value, it will reflect on their end
 
 To create attributes, you must call `CreateSetting()` and `CreateOutputParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
 
