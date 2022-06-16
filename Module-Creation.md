@@ -1,5 +1,3 @@
-# This is heavily outdated. Updating soon.
-
 # Creating a Module
 _This application is still under heavy design and module creation and maintenance will change heavily at times. I (VolcanicArts) will update all modules when breaking changes occur to keep them working, but keep in mind that if you're working on a module update you will need to keep your branch up-to-date with the latest changes._
 
@@ -15,10 +13,10 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Title => string.Empty;
     public virtual string Description => string.Empty;
     public virtual string Author => string.Empty;
-    public virtual double DeltaUpdate => double.PositiveInfinity;
+    public virtual IEnumerable<string> Tags => Array.Empty<string>();
+    public virtual double DeltaUpdate => double.MaxValue;
     public virtual Colour4 Colour => Colour4.Black;
-    public virtual ModuleType Type => ModuleType.General;
-    public virtual bool Experimental => false;
+    public virtual ModuleType ModuleType => ModuleType.General;
 ```
 
 Above is the metadata defined for a default module. Note that these are default settings and are already defined for you if you don't need to override one or more of the properties.
@@ -32,41 +30,39 @@ A customisable description of your module. Keep this short, it gets displayed on
 ### Author
 Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
 
+### Tags
+The tags your module is associated with. This is used for searching purposes alongside your module's name
+
 ### DeltaUpdate
 This changes the duration between `OnUpdate()` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate()` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
 
 ### Colour
 This is purely for GUI purposes, and is the colour that gets displayed. This can be any colour you like, though having it correspond to what your module is doing is preferred (for example, the Spotify module is Spotify green). Darker colours work better, though any colour can be used and darkened. The `Colour4` class or `VRCOSCColour` should be used here.
 
-### Type
+### ModuleType
 For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, feel free to make one.
-
-### Experimental
-This shouldn't really be touched by anyone that is PRing a new module. It simply defines if a module is deemed experimental. However, new modules that haven't been extensively tested or don't have a defined purpose will usually have `Experimental` set to true, so you can set that to true if you wish.
 
 # Section 2 - Attributes
 Attributes of a module are the settings and outgoing parameters. They allow the user to customise any settings you require for your module, as well as the destination of outgoing OSC parameters.
 
 Attributes get stored locally on a user's machine under their keys. There are a few notes on how the storage works:
 - If a key is changed or removed, the user's value for the previous key is deleted
-- If a new key is added, the default setting will be used and saved
+- If a new key is added, the default setting will be used
+- If a user hasn't changed the default value of a setting, and you change the default value, it will reflect on their end
 
-To create attributes, you must override the `Settings` and `OutputParameters` properties. Below is an example taken from the HypeRate module.
+To create attributes, you must call CreateSetting() and CreateOutputParameter() inside the CreateAttributes() method. Below is an example taken from the HypeRate module.
 
 ```c#
-    protected override Dictionary<Enum, (string, string, object)> Settings => new()
+    public override void CreateAttributes()
     {
-        { HypeRateSettings.Id, ("HypeRate ID", "Your HypeRate ID given on your device", string.Empty) }
-    };
+        CreateSetting(HypeRateSetting.Id, "HypeRate ID", "Your HypeRate ID given on your device", string.Empty);
 
-    protected override Dictionary<Enum, (string, string, string)> OutputParameters => new()
-    {
-        { HypeRateParameter.HeartrateEnabled, ("Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled") },
-        { HypeRateParameter.HeartrateNormalised, ("Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised") },
-        { HypeRateParameter.HeartrateUnits, ("Heartrate Units", "The units value of the heartrate value", "/avatar/parameters/HeartrateUnits") },
-        { HypeRateParameter.HeartrateTens, ("Heartrate Tens", "The tens value of the heartrate value", "/avatar/parameters/HeartrateTens") },
-        { HypeRateParameter.HeartrateHundreds, ("Heartrate Hundreds", "The hundreds value of the heartrate value", "/avatar/parameters/HeartrateHundreds") }
-    };
+        CreateOutputParameter(HypeRateOutputParameter.HeartrateEnabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
+        CreateOutputParameter(HypeRateOutputParameter.HeartrateNormalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
+        CreateOutputParameter(HypeRateOutputParameter.HeartrateUnits, "Heartrate Units", "The units digit 0-9 mapped to a float", "/avatar/parameters/HeartrateUnits");
+        CreateOutputParameter(HypeRateOutputParameter.HeartrateTens, "Heartrate Tens", "The tens digit 0-9 mapped to a float", "/avatar/parameters/HeartrateTens");
+        CreateOutputParameter(HypeRateOutputParameter.HeartrateHundreds, "Heartrate Hundreds", "The hundreds digit 0-9 mapped to a float", "/avatar/parameters/HeartrateHundreds");
+    }
 ```
 
 ### Settings
@@ -77,27 +73,27 @@ Following that is the display name and description of the setting. These are cos
 Finally you define the default value of the setting. This _must_ be set, even if it's an empty string, or a false bool, as this tells the data manager what type the setting is.
 
 ### Settings Retrieval
-You can access settings by calling the `GetSettingAs<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
+You can access settings by calling the `GetSetting<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
 
 Setting retrieval can can also be useful for metadata.
 
 For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
 
 ```c#
-public override double DeltaUpdate => GetSettingAs<bool>(ClockSettings.SmoothSecond) ? 50d : 1000d;
+    public override double DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
 ```
 
 ### Parameters
-A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
+A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutputParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each even can be accessed by overriding the base method.
 
-### OnStart
-The OnStart event occurs whenever the run button is pressed. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
+### Start
+The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
 
-### OnUpdate
-The OnUpdate event occurs once when the module is started, and then x amount of time later, on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
+### Update
+The Update event occurs once when the module is started, and then x amount of time later, on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
 
-### OnStop
-The OnStop event occurs when a user presses the escape key to stop the running of all modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in OnStart)
+### Stop
+The Stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start)
