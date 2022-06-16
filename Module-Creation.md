@@ -98,6 +98,8 @@ A parameter also requires an Enum as a key. This is recommended as `[ModuleName]
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
 
+Events can be accessed by overriding the `Start`, `Update`, and `Stop` methods.
+
 ### Start
 The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
 
