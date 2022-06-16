@@ -78,7 +78,7 @@ Finally you define the default value of the setting. This _must_ be set, even if
 ### Settings Retrieval
 You can access settings by calling the `GetSetting<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
 
-Setting retrieval can can also be useful for metadata.
+Setting retrieval can also be useful for metadata.
 
 For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
 
