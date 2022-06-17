@@ -173,3 +173,15 @@ To register a keyboard shortcut, you need to call `RegisterKeyCombination()` fro
 ```
 
 This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
+
+# Section 5.2 - Executing Shortcuts
+To execute a shortcut you need to call the `ExecuteShortcut()` method from anywhere within your module. It takes in a lookup previously defined.
+
+You might've noticed that the key combinations were registered with the input parameters inside the Spotify module. This is because I want the input parameters to directly execute the shortcut and do nothing else. This allows for behaviour that can be written as such:
+
+```c#
+    protected override void OnBoolParameterReceived(Enum key, bool value)
+    {
+        ExecuteShortcut(key);
+    }
+```
