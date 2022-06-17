@@ -117,7 +117,7 @@ The Stop event occurs when all modules are stopped due to VRChat closing or a us
 The avatar change methods occurs whenever a user enters a new avatar. This also occurs when a user loads into a world after starting the game. Bear in mind that if the user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into.
 
 # Section 4 - Input Parameters
-Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out will also be received. This enables modules to effectively "talk" to each other if needed
+Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other if needed
 
 To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
