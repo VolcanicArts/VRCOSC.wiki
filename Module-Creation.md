@@ -139,7 +139,7 @@ To handle input parameters, 3 methods can be overridden:
     protected virtual void OnFloatParameterReceived(Enum key, float value) { }
 ```
 
-# Section 4 - Integration Modules
+# Section 5 - Integration Modules
 Integration modules allow for a module to execute keyboard shortcuts on either the OS or a specific window. This can be useful for automated control (I.E, the Spotify and Discord integrations).
 
 To create an integration module, simply make your module but have it extend the `IntegrationModule` class instead of the `Module` class.
@@ -161,7 +161,7 @@ The process with which to switch back to after the keyboard shortcut has been ex
 ### TargetExe
 The full file path of the exe of your target process. This is useful for being able to start the target process.
 
-# Section 4.1 - Registering Shortcuts
+# Section 5.1 - Registering Shortcuts
 To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
