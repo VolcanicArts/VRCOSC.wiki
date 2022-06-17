@@ -16,6 +16,7 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Title => string.Empty;
     public virtual string Description => string.Empty;
     public virtual string Author => string.Empty;
+    public virtual string Prefab => string.Empty;
     public virtual IEnumerable<string> Tags => Array.Empty<string>();
     public virtual double DeltaUpdate => double.MaxValue;
     public virtual Colour4 Colour => Colour4.Black;
@@ -32,6 +33,9 @@ A customisable description of your module. Keep this short, it gets displayed on
 
 ### Author
 Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
+
+### Prefab
+If this module is associated with a prefab, and if so the name of the unitypackage.
 
 ### Tags
 The tags your module is associated with. This is used for searching purposes alongside your module's name
