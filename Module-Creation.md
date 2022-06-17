@@ -96,13 +96,13 @@ You could also set delta update directly from an integer setting if you wanted t
     public override double DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
 ```
 
-### Parameters
+### Output Parameters
 A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutputParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
 
-Events can be accessed by overriding the `Start`, `Update`, and `Stop` methods.
+Events can be accessed by overriding the `Start`, `Update`, `Stop`, and `OnAvatarChange` methods.
 
 ### Start
 The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
@@ -112,3 +112,64 @@ The Update event occurs once right after the module is started, and then x amoun
 
 ### Stop
 The Stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start)
+
+### Avatar Change
+The avatar change methods occurs whenever a user enters a new avatar. This also occurs when a user loads into a world after starting the game. Bear in mind that if the user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into.
+
+# Section 4 - Input Parameters
+Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out will also be received. This enables modules to effectively "talk" to each other if needed
+
+To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
+
+```c#
+    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyPlayPause, ActionMenu.Button);
+    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyNext, ActionMenu.Button);
+    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyPrevious, ActionMenu.Button);
+    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyVolumeUp, ActionMenu.Button);
+    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyVolumeDown, ActionMenu.Button);
+```
+
+Registering input parameters takes in the type you expect the parameter to be, the lookup for the parameter, and if the parameter is attached to a control on the action menu. In the example above, because all the Spotify controls are buttons, I've defined them as such, which tells VRCOSC to not forward the input parameter when the parameter's value comes in as false, as we only care about when the button is pressed, not released.
+
+To handle input parameters, 3 methods can be overridden:
+
+```c#
+    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
+    protected virtual void OnIntParameterReceived(Enum key, int value) { }
+    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
+```
+
+# Section 4 - Integration Modules
+Integration modules allow for a module to execute keyboard shortcuts on either the OS or a specific window. This can be useful for automated control (I.E, the Spotify and Discord integrations).
+
+To create an integration module, simply make your module but have it extend the `IntegrationModule` class instead of the `Module` class.
+
+The attributes of an integration module are as follows:
+
+```c#
+    public virtual string TargetProcess => string.Empty;
+    public virtual string ReturnProcess => "vrchat";
+    public virtual string TargetExe => $@"{TargetProcess}.exe";
+```
+
+### TargetProcess
+Used to define the target process that you want the keyboard shortcut to be executed on. For example, for Spotify it's overridden as "spotify".
+
+### ReturnProcess
+The process with which to switch back to after the keyboard shortcut has been executed. This is defaulted to VRChat and shouldn't need to be changed.
+
+### TargetExe
+The full file path of the exe of your target process. This is useful for being able to start the target process.
+
+# Section 4.1 - Registering Shortcuts
+To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
+
+```c#
+    RegisterKeyCombination(SpotifyInputParameter.SpotifyPlayPause, WindowsVKey.VK_SPACE);
+    RegisterKeyCombination(SpotifyInputParameter.SpotifyNext, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
+    RegisterKeyCombination(SpotifyInputParameter.SpotifyPrevious, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
+    RegisterKeyCombination(SpotifyInputParameter.SpotifyVolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
+    RegisterKeyCombination(SpotifyInputParameter.SpotifyVolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
+```
+
+This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
