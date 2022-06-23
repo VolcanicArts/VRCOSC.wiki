@@ -2,7 +2,7 @@
 _This application is still under heavy design and module creation and maintenance will change heavily at times. I (VolcanicArts) will update all modules when breaking changes occur to keep them working, but keep in mind that if you're working on a module update you will need to keep your branch up-to-date with the latest changes._
 
 # Notes
-Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `Start()` event.
+Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnStart` event.
 
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
@@ -87,13 +87,13 @@ Setting retrieval can also be useful for metadata.
 For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
 
 ```c#
-    public override double DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
+    protected override double DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
 ```
 
 You could also set delta update directly from an integer setting if you wanted the user to have complete customisation.
 
 ```c#
-    public override double DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
+    protected override double DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
 ```
 
 ### Output Parameters
@@ -102,7 +102,7 @@ A parameter also requires an Enum as a key. This is recommended as `[ModuleName]
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
 
-Events can be accessed by overriding the `Start`, `Update`, `Stop`, and `OnAvatarChange` methods.
+Events can be accessed by overriding the `OnStart`, `OnUpdate`, `OnStop`, and `OnAvatarChange` methods.
 
 ### Start
 The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
@@ -134,9 +134,9 @@ Registering input parameters takes in the type you expect the parameter to be, t
 To handle input parameters, 3 methods can be overridden:
 
 ```c#
-    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
-    protected virtual void OnIntParameterReceived(Enum key, int value) { }
-    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
+    protected virtual void OnBoolParameterReceived(Enum lookup, bool value) { }
+    protected virtual void OnIntParameterReceived(Enum lookup, int value) { }
+    protected virtual void OnFloatParameterReceived(Enum lookup, float value) { }
 ```
 
 # Section 5 - Integration Modules
@@ -147,9 +147,9 @@ To create an integration module, simply make your module but have it extend the 
 The attributes of an integration module are as follows:
 
 ```c#
-    public virtual string TargetProcess => string.Empty;
-    public virtual string ReturnProcess => "vrchat";
-    public virtual string TargetExe => $@"{TargetProcess}.exe";
+    protected virtual string TargetProcess => string.Empty;
+    protected virtual string ReturnProcess => "vrchat";
+    protected virtual string TargetExe => $@"{TargetProcess}.exe";
 ```
 
 ### TargetProcess
@@ -175,13 +175,13 @@ To register a keyboard shortcut, you need to call `RegisterKeyCombination()` fro
 This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
 
 # Section 5.2 - Executing Shortcuts
-To execute a shortcut you need to call the `ExecuteShortcut()` method from anywhere within your module. It takes in a lookup previously defined.
+To execute a shortcut you need to call the `ExecuteKeyCombination()` method from anywhere within your module. It takes in a lookup previously defined.
 
 You might've noticed that the key combinations were registered with the input parameters inside the Spotify module. This is because I want the input parameters to directly execute the shortcut and do nothing else. This allows for behaviour that can be written as such:
 
 ```c#
-    protected override void OnBoolParameterReceived(Enum key, bool value)
+    protected override void OnBoolParameterReceived(Enum lookup, bool value)
     {
-        ExecuteShortcut(key);
+        ExecuteKeyCombination(lookup);
     }
 ```
