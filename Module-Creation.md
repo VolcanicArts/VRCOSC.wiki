@@ -41,7 +41,7 @@ If this module is associated with a prefab, and if so the name of the unitypacka
 The tags your module is associated with. This is used for searching purposes alongside your module's name
 
 ### DeltaUpdate
-This changes the duration between `Update()` calls. When set to positive infinity, update calls are disabled, so if you're using `Update()` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
+This changes the duration between `OnUpdate` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
 
 ### Colour
 This is purely for GUI purposes, and is the colour that gets displayed. This can be any colour you like, though having it correspond to what your module is doing is preferred (for example, the Spotify module is Spotify green). Darker colours work better, though any colour can be used and darkened. The `Colour4` class or `VRCOSCColour` should be used here.
