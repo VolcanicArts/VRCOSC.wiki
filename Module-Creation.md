@@ -130,9 +130,9 @@ To define input modules, you have to register them in the `CreateAttributes()` m
     RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeDown);
 ```
 
-Registering input parameters takes in the type you expect the parameter to be, the lookup for the parameter, and if the parameter is attached to a control on the action menu. In the example above, because all the Spotify controls are buttons, I've defined them as such, which tells VRCOSC to not forward the input parameter when the parameter's value comes in as false, as we only care about when the button is pressed, not released.
+Registering generic input parameters uses the method `RegisterGenericInputParamter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
 
-There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterGenericInputParameter<T>()`, which will simply forward the value to the event.
+The example above has been defined as button inputs as I only care about when a button on the radial method is pressed so I can execute a Spotify function.
 
 To handle input parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
 
