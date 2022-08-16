@@ -114,11 +114,11 @@ The Stop event occurs when all modules are stopped due to VRChat closing or a us
 ### Avatar Change
 The avatar change methods occurs whenever a user enters a new avatar. This also occurs when a user loads into a world after starting the game. Bear in mind that if the user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into.
 
-### PlayerStateUpdate
-This is called whenever anything pertaining to the default VRChat parameters are updated, and are forwarded to the `Player` attribute. This allows you to read everything about the player's state in your module. You can also control the player from here using VRChat's inputs
+### Player State Update
+This is called whenever anything pertaining to the default VRChat parameters are updated, and are forwarded to the `Player` attribute. This allows you to read everything about the player's state in your module. You can also control the player from here using VRChat's OSC inputs.
 
 # Section 4 - Input Parameters
-Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other if needed
+Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other (this is a terrible way of handling this however, and if anyone does need modules to talk to each other create an issue and a system can be implemented if needed).
 
 To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
