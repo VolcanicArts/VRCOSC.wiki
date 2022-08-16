@@ -4,6 +4,8 @@ _This application is still under heavy design and module creation and maintenanc
 # Notes
 Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnStart` event.
 
+When your module is created and you want to start testing it, it will need to be added into the module list. This was originally automatically generated but is now defined as to keep modules in the same order and not confuse users. It can be found in the `ModuleManager` class at the top.
+
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
