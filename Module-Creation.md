@@ -16,11 +16,10 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Title => string.Empty;
     public virtual string Description => string.Empty;
     public virtual string Author => string.Empty;
-    public virtual string Prefab => string.Empty;
-    public virtual IEnumerable<string> Tags => Array.Empty<string>();
-    public virtual double DeltaUpdate => double.MaxValue;
-    public virtual Colour4 Colour => Colour4.Black;
+    public virtual ColourInfo Colour => Colour4.Black;
     public virtual ModuleType ModuleType => ModuleType.General;
+    public virtual string Prefab => string.Empty;
+    protected virtual double DeltaUpdate => double.PositiveInfinity;
 ```
 
 Above is the metadata defined for a default module. Note that these are default settings and are already defined for you if you don't need to override one or more of the properties.
@@ -36,9 +35,6 @@ Your name. Can be your real name, online pseudonym, though we suggest it be your
 
 ### Prefab
 If this module is associated with a prefab, and if so the name of the unitypackage.
-
-### Tags
-The tags your module is associated with. This is used for searching purposes alongside your module's name
 
 ### DeltaUpdate
 This changes the duration between `OnUpdate` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
@@ -102,7 +98,7 @@ A parameter also requires an Enum as a key. This is recommended as `[ModuleName]
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
 
-Events can be accessed by overriding the `OnStart`, `OnUpdate`, `OnStop`, and `OnAvatarChange` methods.
+Events can be accessed by overriding the `OnStart`, `OnUpdate`, `OnStop`, `OnAvatarChange`, and `OnPlayerStateUpdate` methods.
 
 ### Start
 The Start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
@@ -116,27 +112,34 @@ The Stop event occurs when all modules are stopped due to VRChat closing or a us
 ### Avatar Change
 The avatar change methods occurs whenever a user enters a new avatar. This also occurs when a user loads into a world after starting the game. Bear in mind that if the user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into.
 
+### PlayerStateUpdate
+This is called whenever anything pertaining to the default VRChat parameters are updated, and are forwarded to the `Player` attribute. This allows you to read everything about the player's state in your module. You can also control the player from here using VRChat's inputs
+
 # Section 4 - Input Parameters
 Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other if needed
 
 To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
-    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyPlayPause, ActionMenu.Button);
-    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyNext, ActionMenu.Button);
-    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyPrevious, ActionMenu.Button);
-    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyVolumeUp, ActionMenu.Button);
-    RegisterInputParameter<bool>(SpotifyInputParameter.SpotifyVolumeDown, ActionMenu.Button);
+    RegisterButtonInput(SpotifyInputParameter.SpotifyPlayPause);
+    RegisterButtonInput(SpotifyInputParameter.SpotifyNext);
+    RegisterButtonInput(SpotifyInputParameter.SpotifyPrevious);
+    RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeUp);
+    RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeDown);
 ```
 
 Registering input parameters takes in the type you expect the parameter to be, the lookup for the parameter, and if the parameter is attached to a control on the action menu. In the example above, because all the Spotify controls are buttons, I've defined them as such, which tells VRCOSC to not forward the input parameter when the parameter's value comes in as false, as we only care about when the button is pressed, not released.
 
-To handle input parameters, 3 methods can be overridden:
+There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterGenericInputParameter<T>()`, which will simply forward the value to the event.
+
+To handle input parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
 
 ```c#
-    protected virtual void OnBoolParameterReceived(Enum lookup, bool value) { }
-    protected virtual void OnIntParameterReceived(Enum lookup, int value) { }
-    protected virtual void OnFloatParameterReceived(Enum lookup, float value) { }
+    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
+    protected virtual void OnIntParameterReceived(Enum key, int value) { }
+    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
+    protected virtual void OnButtonPressed(Enum key) { }
+    protected virtual void OnRadialPuppetChange(Enum key, VRChatRadialPuppet radialPuppet) { }
 ```
 
 # Section 5 - Integration Modules
@@ -161,7 +164,7 @@ The process with which to switch back to after the keyboard shortcut has been ex
 ### TargetExe
 The full file path of the exe of your target process. This is useful for being able to start the target process.
 
-# Section 5.1 - Registering Shortcuts
+# Section 5.1 - Registering Keyboard Shortcuts
 To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
