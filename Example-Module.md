@@ -16,6 +16,11 @@ public class MyExampleModule : Module
         CreateOutputParameter(ExampleOutputParameter.MyOutputParameter, "My Output Parameter", "An example output parameter", "/avatar/parameters/MyOutputParameter");
     }
 
+    protected override void OnStart()
+    {
+        Terminal.Log("My module has started!");
+    }
+
     protected override void OnButtonPressed(Enum key)
     {
         if (key == ExampleInputParameter.MyInputParameter && GetSetting<bool>(ExampleSetting.MySetting))
@@ -23,6 +28,11 @@ public class MyExampleModule : Module
             Terminal.Log("MyInputParameter was pressed and MyExampleSetting is true!")
             SendParameter(ExampleOutputParameter.MyOutputParameter, true);
         }
+    }
+
+    protected override void OnStop()
+    {
+        Terminal.Log("My module has stopped!");
     }
 
     private enum ExampleSetting
