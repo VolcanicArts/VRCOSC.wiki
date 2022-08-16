@@ -164,6 +164,22 @@ The process with which to switch back to after the keyboard shortcut has been ex
 ### TargetExe
 The full file path of the exe of your target process. This is useful for being able to start the target process.
 
+## Methods
+
+There are several methods exposed to you for use with integrations:
+
+### StartTarget()
+This starts the target application.
+
+### StopTarget()
+This stops the target application.
+
+### EnsureSingleTargetProcess()
+This ensures there is only a single instance of the target process running. All processes after the first found process will be killed.
+
+### IsTargetProcessOpen()
+This checks to see if the target process is open.
+
 # Section 5.1 - Registering Keyboard Shortcuts
 To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
@@ -183,8 +199,8 @@ To execute a shortcut you need to call the `ExecuteKeyCombination()` method from
 You might've noticed that the key combinations were registered with the input parameters inside the Spotify module. This is because I want the input parameters to directly execute the shortcut and do nothing else. This allows for behaviour that can be written as such:
 
 ```c#
-    protected override void OnBoolParameterReceived(Enum lookup, bool value)
+    protected override void OnButtonPressed(Enum key)
     {
-        ExecuteKeyCombination(lookup);
+        ExecuteKeyCombination(key);
     }
 ```
