@@ -18,7 +18,6 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Title => string.Empty;
     public virtual string Description => string.Empty;
     public virtual string Author => string.Empty;
-    public virtual ColourInfo Colour => Colour4.Black;
     public virtual ModuleType ModuleType => ModuleType.General;
     public virtual string Prefab => string.Empty;
     protected virtual double DeltaUpdate => double.PositiveInfinity;
@@ -40,9 +39,6 @@ If this module is associated with a prefab, and if so the name of the unitypacka
 
 ### DeltaUpdate
 This changes the duration between `OnUpdate` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
-
-### Colour
-This is purely for GUI purposes, and is the colour that gets displayed. This can be any colour you like, though having it correspond to what your module is doing is preferred (for example, the Spotify module is Spotify green). Darker colours work better, though any colour can be used and darkened. The `Colour4` class or `VRCOSCColour` should be used here.
 
 ### ModuleType
 For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, feel free to make one.
