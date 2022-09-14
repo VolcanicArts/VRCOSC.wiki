@@ -20,7 +20,7 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Author => string.Empty;
     public virtual ModuleType ModuleType => ModuleType.General;
     public virtual string Prefab => string.Empty;
-    protected virtual double DeltaUpdate => double.PositiveInfinity;
+    protected virtual int DeltaUpdate => int.MaxValue;
 ```
 
 Above is the metadata defined for a default module. Note that these are default settings and are already defined for you if you don't need to override one or more of the properties.
@@ -81,13 +81,13 @@ Setting retrieval can also be useful for metadata.
 For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
 
 ```c#
-    protected override double DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
+    protected override int DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
 ```
 
 You could also set delta update directly from an integer setting if you wanted the user to have complete customisation.
 
 ```c#
-    protected override double DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
+    protected override int DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
 ```
 
 ### Output Parameters
