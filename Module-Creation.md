@@ -81,7 +81,7 @@ Setting retrieval can also be useful for metadata.
 For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
 
 ```c#
-    protected override int DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50d : 1000d;
+    protected override int DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? 50 : 1000;
 ```
 
 You could also set delta update directly from an integer setting if you wanted the user to have complete customisation.
