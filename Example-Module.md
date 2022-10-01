@@ -4,7 +4,6 @@ public class MyExampleModule : Module
     public override string Title => "My Example Module";
     public override string Description => "A module that is an example";
     public override string Author => "VolcanicArts";
-    public override ColourInfo Colour => Colour4.White;
     public override ModuleType ModuleType => ModuleType.General;
 
     protected override void CreateAttributes()
