@@ -13,7 +13,7 @@ public class MyExampleModule : Module
 
         RegisterButtonInput(ExampleInputParameter.MyInputParameter);
 
-        CreateOutputParameter(ExampleOutputParameter.MyOutputParameter, "My Output Parameter", "An example output parameter", "/avatar/parameters/MyOutputParameter");
+        CreateOutgoingParameter(ExampleOutputParameter.MyOutputParameter, "My Output Parameter", "An example output parameter", "/avatar/parameters/MyOutputParameter");
     }
 
     protected override void OnStart()
