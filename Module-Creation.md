@@ -119,11 +119,11 @@ Input parameters are the parameters that VRChat is sending out to OSC applicatio
 To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
-    RegisterButtonInput(SpotifyInputParameter.SpotifyPlayPause);
-    RegisterButtonInput(SpotifyInputParameter.SpotifyNext);
-    RegisterButtonInput(SpotifyInputParameter.SpotifyPrevious);
-    RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeUp);
-    RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeDown);
+    RegisterButtonInput(SpotifyIncomingParameter.SpotifyPlayPause);
+    RegisterButtonInput(SpotifyIncomingParameter.SpotifyNext);
+    RegisterButtonInput(SpotifyIncomingParameter.SpotifyPrevious);
+    RegisterButtonInput(SpotifyIncomingParameter.SpotifyVolumeUp);
+    RegisterButtonInput(SpotifyIncomingParameter.SpotifyVolumeDown);
 ```
 
 Registering generic input parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
@@ -182,11 +182,11 @@ This checks to see if the target process is open.
 To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
-    RegisterKeyCombination(SpotifyInputParameter.SpotifyPlayPause, WindowsVKey.VK_SPACE);
-    RegisterKeyCombination(SpotifyInputParameter.SpotifyNext, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
-    RegisterKeyCombination(SpotifyInputParameter.SpotifyPrevious, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
-    RegisterKeyCombination(SpotifyInputParameter.SpotifyVolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
-    RegisterKeyCombination(SpotifyInputParameter.SpotifyVolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
+    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyPlayPause, WindowsVKey.VK_SPACE);
+    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyNext, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
+    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyPrevious, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
+    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyVolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
+    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyVolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
 ```
 
 This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
