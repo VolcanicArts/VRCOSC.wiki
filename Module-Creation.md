@@ -51,7 +51,7 @@ Attributes get stored locally on a user's machine under their keys. There are a 
 - If a new key is added, the default setting will be used
 - If a user hasn't changed the default value of an attribute, and you change the default value, it will reflect on their end
 
-To create attributes, you must call `CreateSetting()` and `CreateOutputParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
+To create attributes, you must call `CreateSetting()` and `CreateOutgoingParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
 
 ```c#
     public override void CreateAttributes()
@@ -91,7 +91,7 @@ You could also set delta update directly from an integer setting if you wanted t
 ```
 
 ### Output Parameters
-A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutputParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
+A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutgoingParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
@@ -126,7 +126,7 @@ To define input modules, you have to register them in the `CreateAttributes()` m
     RegisterButtonInput(SpotifyInputParameter.SpotifyVolumeDown);
 ```
 
-Registering generic input parameters uses the method `RegisterGenericIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
+Registering generic input parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
 
 The example above has been defined as button inputs as I only care about when a button on the radial method is pressed so I can execute a Spotify function.
 
