@@ -37,7 +37,7 @@ Your name. Can be your real name, online pseudonym, though we suggest it be your
 If this module is associated with a prefab, and if so the name of the unitypackage.
 
 ### DeltaUpdate
-This changes the duration between `OnUpdate` calls. When set to positive infinity, update calls are disabled, so if you're using `OnUpdate` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
+This changes the duration between `OnUpdate` calls. When set to `int.MaxValue`, update calls are disabled, so if you're using `OnUpdate` make sure to set this to a sensible number that corresponds to what your module is doing. This is done in milliseconds, so an update rate of once per second would be `1000`
 
 ### ModuleType
 For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, feel free to make one.
@@ -112,10 +112,10 @@ The avatar change methods occurs whenever a user enters a new avatar. This also 
 ### Player State Update
 This is called whenever anything pertaining to the default VRChat parameters are updated, and are forwarded to the `Player` attribute. This allows you to read everything about the player's state in your module. You can also control the player from here using VRChat's OSC inputs.
 
-# Section 4 - Input Parameters
-Input parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other (this is a terrible way of handling this however, and if anyone does need modules to talk to each other create an issue and a system can be implemented if needed).
+# Section 4 - Incoming Parameters
+Incoming parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other (this is a terrible way of handling this however, and if anyone does need modules to talk to each other create an issue and a system can be implemented if needed).
 
-To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
+To define incoming parameters, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
     RegisterButtonInput(SpotifyIncomingParameter.PlayPause);
@@ -125,17 +125,17 @@ To define input modules, you have to register them in the `CreateAttributes()` m
     RegisterButtonInput(SpotifyIncomingParameter.VolumeDown);
 ```
 
-You can also override the automatic parameter name generation:
+By default, the enum name chosen will be used as the parameter name, but you can also override the automatic parameter name generation:
 
 ```c#
     RegisterButtonInput(SpotifyIncomingParameter.PlayPause, "VRCOSC/Spotify/PlayPause")
 ```
 
-Registering generic input parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
+Registering generic incoming parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other incoming parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
 
 The example above has been defined as button inputs as I only care about when a button on the radial method is pressed so I can execute a Spotify function.
 
-To handle input parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
+To handle incoming parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
 
 ```c#
     protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
