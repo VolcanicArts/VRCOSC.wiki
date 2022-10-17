@@ -1,5 +1,4 @@
 # Creating a Module
-_This application is still under heavy design and module creation and maintenance will change heavily at times. I (VolcanicArts) will update all modules when breaking changes occur to keep them working, but keep in mind that if you're working on a module update you will need to keep your branch up-to-date with the latest changes._
 
 # Notes
 Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnStart` event.
@@ -58,11 +57,11 @@ To create attributes, you must call `CreateSetting()` and `CreateOutgoingParamet
     {
         CreateSetting(HypeRateSetting.Id, "HypeRate ID", "Your HypeRate ID given on your device", string.Empty);
 
-        CreateOutgoingParameter(HypeRateOutputParameter.HeartrateEnabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
-        CreateOutgoingParameter(HypeRateOutputParameter.HeartrateNormalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
-        CreateOutgoingParameter(HypeRateOutputParameter.HeartrateUnits, "Heartrate Units", "The units digit 0-9 mapped to a float", "/avatar/parameters/HeartrateUnits");
-        CreateOutgoingParameter(HypeRateOutputParameter.HeartrateTens, "Heartrate Tens", "The tens digit 0-9 mapped to a float", "/avatar/parameters/HeartrateTens");
-        CreateOutgoingParameter(HypeRateOutputParameter.HeartrateHundreds, "Heartrate Hundreds", "The hundreds digit 0-9 mapped to a float", "/avatar/parameters/HeartrateHundreds");
+        CreateOutgoingParameter(HypeRateOutgoingParameter.Enabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
+        CreateOutgoingParameter(HypeRateOutgoingParameter.Normalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
+        CreateOutgoingParameter(HypeRateOutgoingParameter.Units, "Heartrate Units", "The units digit 0-9 mapped to a float", "/avatar/parameters/HeartrateUnits");
+        CreateOutgoingParameter(HypeRateOutgoingParameter.Tens, "Heartrate Tens", "The tens digit 0-9 mapped to a float", "/avatar/parameters/HeartrateTens");
+        CreateOutgoingParameter(HypeRateOutgoingParameter.Hundreds, "Heartrate Hundreds", "The hundreds digit 0-9 mapped to a float", "/avatar/parameters/HeartrateHundreds");
     }
 ```
 
@@ -119,11 +118,17 @@ Input parameters are the parameters that VRChat is sending out to OSC applicatio
 To define input modules, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
-    RegisterButtonInput(SpotifyIncomingParameter.SpotifyPlayPause);
-    RegisterButtonInput(SpotifyIncomingParameter.SpotifyNext);
-    RegisterButtonInput(SpotifyIncomingParameter.SpotifyPrevious);
-    RegisterButtonInput(SpotifyIncomingParameter.SpotifyVolumeUp);
-    RegisterButtonInput(SpotifyIncomingParameter.SpotifyVolumeDown);
+    RegisterButtonInput(SpotifyIncomingParameter.PlayPause);
+    RegisterButtonInput(SpotifyIncomingParameter.Next);
+    RegisterButtonInput(SpotifyIncomingParameter.Previous);
+    RegisterButtonInput(SpotifyIncomingParameter.VolumeUp);
+    RegisterButtonInput(SpotifyIncomingParameter.VolumeDown);
+```
+
+You can also override the automatic parameter name generation:
+
+```c#
+    RegisterButtonInput(SpotifyIncomingParameter.PlayPause, "VRCOSC/Spotify/PlayPause")
 ```
 
 Registering generic input parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other input parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
@@ -182,11 +187,11 @@ This checks to see if the target process is open.
 To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
 
 ```c#
-    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyPlayPause, WindowsVKey.VK_SPACE);
-    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyNext, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
-    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyPrevious, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
-    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyVolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
-    RegisterKeyCombination(SpotifyIncomingParameter.SpotifyVolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
+    RegisterKeyCombination(SpotifyIncomingParameter.PlayPause, WindowsVKey.VK_SPACE);
+    RegisterKeyCombination(SpotifyIncomingParameter.Next, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
+    RegisterKeyCombination(SpotifyIncomingParameter.Previous, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
+    RegisterKeyCombination(SpotifyIncomingParameter.VolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
+    RegisterKeyCombination(SpotifyIncomingParameter.VolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
 ```
 
 This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
