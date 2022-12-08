@@ -43,25 +43,23 @@ This changes the duration between `OnUpdate` calls. When set to `int.MaxValue`, 
 For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, feel free to make one.
 
 # Section 2 - Attributes
-Attributes of a module are the settings and outgoing parameters. They allow the user to customise any settings you require for your module, as well as the destination of outgoing OSC parameters.
+Attributes of a module are the settings and outgoing parameters. They allow the user to customise any settings you require for your module, as well as the destination of OSC parameters.
 
 Attributes get stored locally on a user's machine under their keys. There are a few notes on how the storage works:
 - If a key is changed or removed, the user's value for the previous key is deleted
 - If a new key is added, the default setting will be used
 - If a user hasn't changed the default value of an attribute, and you change the default value, it will reflect on their end
 
-To create attributes, you must call `CreateSetting()` and `CreateOutgoingParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
+To create attributes, you must call `CreateSetting()` and `CreateParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
 
 ```c#
     public override void CreateAttributes()
     {
-        CreateSetting(HypeRateSetting.Id, "HypeRate ID", "Your HypeRate ID given on your device", string.Empty);
-
-        CreateOutgoingParameter(HypeRateOutgoingParameter.Enabled, "Heartrate Enabled", "Whether this module is attempting to emit values", "/avatar/parameters/HeartrateEnabled");
-        CreateOutgoingParameter(HypeRateOutgoingParameter.Normalised, "Heartrate Normalised", "The heartrate value normalised to 60bpm", "/avatar/parameters/HeartrateNormalised");
-        CreateOutgoingParameter(HypeRateOutgoingParameter.Units, "Heartrate Units", "The units digit 0-9 mapped to a float", "/avatar/parameters/HeartrateUnits");
-        CreateOutgoingParameter(HypeRateOutgoingParameter.Tens, "Heartrate Tens", "The tens digit 0-9 mapped to a float", "/avatar/parameters/HeartrateTens");
-        CreateOutgoingParameter(HypeRateOutgoingParameter.Hundreds, "Heartrate Hundreds", "The hundreds digit 0-9 mapped to a float", "/avatar/parameters/HeartrateHundreds");
+        CreateParameter<bool>(HeartrateParameter.Enabled, ParameterMode.Write, "VRCOSC/Heartrate/Enabled", "Whether this module is attempting to emit values");
+        CreateParameter<float>(HeartrateParameter.Normalised, ParameterMode.Write, "VRCOSC/Heartrate/Normalised", "The heartrate value normalised to 60bpm");
+        CreateParameter<float>(HeartrateParameter.Units, ParameterMode.Write, "VRCOSC/Heartrate/Units", "The units digit 0-9 mapped to a float");
+        CreateParameter<float>(HeartrateParameter.Tens, ParameterMode.Write, "VRCOSC/Heartrate/Tens", "The tens digit 0-9 mapped to a float");
+        CreateParameter<float>(HeartrateParameter.Hundreds, ParameterMode.Write, "VRCOSC/Heartrate/Hundreds", "The hundreds digit 0-9 mapped to a float");
     }
 ```
 
@@ -89,11 +87,33 @@ You could also set delta update directly from an integer setting if you wanted t
     protected override int DeltaUpdate => GetSetting<int>(ExampleSetting.DeltaUpdate);
 ```
 
-### Output Parameters
-A parameter also requires an Enum as a key. This is recommended as `[ModuleName]OutgoingParameter`. The definition is the exact same as the setting, with a display name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
+### Parameters
+A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition requires a parameter name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you do not have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
+
+```
+        CreateParameter<bool>(MediaParameter.Play, ParameterMode.ReadWrite, "VRCOSC/Media/Play", "True for playing. False for paused");
+        CreateParameter<float>(MediaParameter.Volume, ParameterMode.ReadWrite, "VRCOSC/Media/Volume", "The volume of the process that is controlling the media", ActionMenu.Radial);
+        CreateParameter<bool>(MediaParameter.Muted, ParameterMode.ReadWrite, "VRCOSC/Media/Muted", "True to mute. False to unmute");
+        CreateParameter<int>(MediaParameter.Repeat, ParameterMode.ReadWrite, "VRCOSC/Media/Repeat", "0 for disabled. 1 for single. 2 for list");
+        CreateParameter<bool>(MediaParameter.Shuffle, ParameterMode.ReadWrite, "VRCOSC/Media/Shuffle", "True for enabled. False for disabled");
+        CreateParameter<bool>(MediaParameter.Next, ParameterMode.Read, "VRCOSC/Media/Next", "Becoming true causes the next track to play", ActionMenu.Button);
+        CreateParameter<bool>(MediaParameter.Previous, ParameterMode.Read, "VRCOSC/Media/Previous", "Becoming true causes the previous track to play", ActionMenu.Button);
+```
+
+Above is how the `Media` module defines its parameters. Some parameters are able to write to and read from VRChat, others just read from VRChat. Those that have an ActionMenu pair (that isn't just a toggle) have an ActionMenu value set so that their respective methods (explained below) get called.
+
+To handle incoming parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
+
+```c#
+    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
+    protected virtual void OnIntParameterReceived(Enum key, int value) { }
+    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
+    protected virtual void OnButtonPressed(Enum key) { }
+    protected virtual void OnRadialPuppetChange(Enum key, float radialValue) { }
+```
 
 # Section 3 - Events
-All modules come with default module events. These are separate from events that occur due to OSC, which will be covered later. Each event can be accessed by overriding the base method.
+All modules come with default module events. These are separate from events that occur due to OSC. Each event can be accessed by overriding the base method.
 
 Events can be accessed by overriding the `OnStart`, `OnUpdate`, `OnStop`, `OnAvatarChange`, and `OnPlayerStateUpdate` methods.
 
@@ -111,99 +131,3 @@ The avatar change methods occurs whenever a user enters a new avatar. This also 
 
 ### Player State Update
 This is called whenever anything pertaining to the default VRChat parameters are updated, and are forwarded to the `Player` attribute. This allows you to read everything about the player's state in your module. You can also control the player from here using VRChat's OSC inputs.
-
-# Section 4 - Incoming Parameters
-Incoming parameters are the parameters that VRChat is sending out to OSC applications. Since this just reflects all the avatar parameters, the OSC parameters that are sent out from VRC (provided they are present on the avatar the user is using) will also be received. This enables modules to effectively "talk" to each other (this is a terrible way of handling this however, and if anyone does need modules to talk to each other create an issue and a system can be implemented if needed).
-
-To define incoming parameters, you have to register them in the `CreateAttributes()` method. Below is an example taken from the Spotify module:
-
-```c#
-    RegisterButtonInput(SpotifyIncomingParameter.PlayPause);
-    RegisterButtonInput(SpotifyIncomingParameter.Next);
-    RegisterButtonInput(SpotifyIncomingParameter.Previous);
-    RegisterButtonInput(SpotifyIncomingParameter.VolumeUp);
-    RegisterButtonInput(SpotifyIncomingParameter.VolumeDown);
-```
-
-By default, the enum name chosen will be used as the parameter name, but you can also override the automatic parameter name generation:
-
-```c#
-    RegisterButtonInput(SpotifyIncomingParameter.PlayPause, "VRCOSC/Spotify/PlayPause")
-```
-
-Registering generic incoming parameters uses the method `RegisterIncomingParameter<T>()` and takes in the type you expect the parameter to be, the lookup for the parameter. There are other incoming parameter methods that can be used, such as `RegisterRadialInput()`, which provides the previous value, current value, and delta value when the parameter is received, as well as `RegisterButtonInput()`, which will ignore all `false` values from a bool parameter.
-
-The example above has been defined as button inputs as I only care about when a button on the radial method is pressed so I can execute a Spotify function.
-
-To handle incoming parameters, methods can be overridden. The top 3 get called with their respective types (for example, a registered button parameter will called the `OnBoolParameterReceived` method, but it will also called the `OnButtonPressed` method, giving you options.
-
-```c#
-    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
-    protected virtual void OnIntParameterReceived(Enum key, int value) { }
-    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
-    protected virtual void OnButtonPressed(Enum key) { }
-    protected virtual void OnRadialPuppetChange(Enum key, VRChatRadialPuppet radialPuppet) { }
-```
-
-# Section 5 - Integration Modules
-Integration modules allow for a module to execute keyboard shortcuts on either the OS or a specific window. This can be useful for automated control (I.E, the Spotify and Discord integrations).
-
-To create an integration module, simply make your module but have it extend the `IntegrationModule` class instead of the `Module` class.
-
-The attributes of an integration module are as follows:
-
-```c#
-    protected virtual string TargetProcess => string.Empty;
-    protected virtual string ReturnProcess => "vrchat";
-    protected virtual string TargetExe => $@"{TargetProcess}.exe";
-```
-
-### TargetProcess
-Used to define the target process that you want the keyboard shortcut to be executed on. For example, for Spotify it's overridden as "spotify".
-
-### ReturnProcess
-The process with which to switch back to after the keyboard shortcut has been executed. This is defaulted to VRChat and shouldn't need to be changed.
-
-### TargetExe
-The full file path of the exe of your target process. This is useful for being able to start the target process.
-
-## Methods
-
-There are several methods exposed to you for use with integrations:
-
-### StartTarget()
-This starts the target application.
-
-### StopTarget()
-This stops the target application.
-
-### EnsureSingleTargetProcess()
-This ensures there is only a single instance of the target process running. All processes after the first found process will be killed.
-
-### IsTargetProcessOpen()
-This checks to see if the target process is open.
-
-# Section 5.1 - Registering Keyboard Shortcuts
-To register a keyboard shortcut, you need to call `RegisterKeyCombination()` from inside the `CreateAttributes()` method. Below is an example taken from the Spotify module:
-
-```c#
-    RegisterKeyCombination(SpotifyIncomingParameter.PlayPause, WindowsVKey.VK_SPACE);
-    RegisterKeyCombination(SpotifyIncomingParameter.Next, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_RIGHT);
-    RegisterKeyCombination(SpotifyIncomingParameter.Previous, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_LEFT);
-    RegisterKeyCombination(SpotifyIncomingParameter.VolumeUp, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_UP);
-    RegisterKeyCombination(SpotifyIncomingParameter.VolumeDown, WindowsVKey.VK_LCONTROL, WindowsVKey.VK_DOWN);
-```
-
-This method takes in a lookup, and then a list of keys to press during the shortcut's execution.
-
-# Section 5.2 - Executing Shortcuts
-To execute a shortcut you need to call the `ExecuteKeyCombination()` method from anywhere within your module. It takes in a lookup previously defined.
-
-You might've noticed that the key combinations were registered with the input parameters inside the Spotify module. This is because I want the input parameters to directly execute the shortcut and do nothing else. This allows for behaviour that can be written as such:
-
-```c#
-    protected override void OnButtonPressed(Enum key)
-    {
-        ExecuteKeyCombination(key);
-    }
-```
