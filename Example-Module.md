@@ -10,9 +10,7 @@ public class MyExampleModule : Module
     {
         CreateSetting(ExampleSetting.MySetting, "My Setting", "An example setting", false);
 
-        RegisterButtonInput(ExampleInputParameter.MyInputParameter);
-
-        CreateOutgoingParameter(ExampleOutputParameter.MyOutputParameter, "My Output Parameter", "An example output parameter", "/avatar/parameters/MyOutputParameter");
+        CreateParameter<bool>(ExampleParameter.MyParameter, "VRCOSC/My/Example/Parameter", "An example output parameter", ActionMenu.Button);
     }
 
     protected override void OnStart()
@@ -22,7 +20,7 @@ public class MyExampleModule : Module
 
     protected override void OnButtonPressed(Enum key)
     {
-        if (key == ExampleInputParameter.MyInputParameter && GetSetting<bool>(ExampleSetting.MySetting))
+        if (key == ExampleParameter.MyParameter&& GetSetting<bool>(ExampleSetting.MySetting))
         {
             Terminal.Log("MyInputParameter was pressed and MyExampleSetting is true!")
             SendParameter(ExampleOutputParameter.MyOutputParameter, true);
@@ -39,14 +37,9 @@ public class MyExampleModule : Module
         MySetting
     }
 
-    private enum ExampleInputParameter
+    private enum ExampleParameter
     {
-        MyInputParameter
-    }
-
-    private enum ExampleOutputParameter
-    {
-        MyOutputParameter
+        MyParameter
     }
 }
 ```
