@@ -20,7 +20,7 @@ public class MyExampleModule : Module
 
     protected override void OnButtonPressed(Enum key)
     {
-        if (key == ExampleParameter.MyParameter&& GetSetting<bool>(ExampleSetting.MySetting))
+        if (key == ExampleParameter.MyParameter && GetSetting<bool>(ExampleSetting.MySetting))
         {
             Terminal.Log("MyInputParameter was pressed and MyExampleSetting is true!")
             SendParameter(ExampleOutputParameter.MyOutputParameter, true);
