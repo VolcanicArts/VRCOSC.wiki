@@ -90,7 +90,7 @@ You could also set delta update directly from an integer setting if you wanted t
 ### Parameters
 A parameter also requires an Enum as a key. This is recommended as `[ModuleName]Parameter`. The definition requires a parameter name and description, however the default value is always a string, as this is the default address the value of the parameter gets sent to. This means you do not have to define the `/avatar/parameters` prefix if you are sending the value to avatar parameters.
 
-```
+```c#
         CreateParameter<bool>(MediaParameter.Play, ParameterMode.ReadWrite, "VRCOSC/Media/Play", "True for playing. False for paused");
         CreateParameter<float>(MediaParameter.Volume, ParameterMode.ReadWrite, "VRCOSC/Media/Volume", "The volume of the process that is controlling the media", ActionMenu.Radial);
         CreateParameter<bool>(MediaParameter.Muted, ParameterMode.ReadWrite, "VRCOSC/Media/Muted", "True to mute. False to unmute");
