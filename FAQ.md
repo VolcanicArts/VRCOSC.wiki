@@ -3,16 +3,22 @@ Here you'll find a lot of the common things that can fix issues you're running i
 
 Anything that isn't listed here, or that doesn't solve your issue, can be posted in the support forum channel on the Discord server.
 
-### Useful Locations
+## Useful Locations
+
+Where `USER` is your computer username
+
+### VRCOSC
 Logs: `C:\Users\USER\AppData\Roaming\VRCOSC\logs`
 
-Installation: `C:\Users\USER\AppData\Local\VRCOSC`
+Install: `C:\Users\USER\AppData\Local\VRCOSC`
 
-## My ChatBox isn't showing up even with the modules enabled
-You need to enable OSC through your action menu: Options -> OSC -> Enable
+### VRChat
+Install: `C:\Users\USER\AppData\LocalLow\VRChat\VRChat`
 
-## My ChatBox isn't showing up even after I've enabled OSC
-Restart VRChat. Sometimes it doesn't detect that OSC has been enabled
+## Things to try first (In order)
+- Ensuring that OSC is enabled through your action menu: Options -> OSC -> Enable
+- Restarting VRChat
+- Restarting VRCOSC
 
 ## My ChatBox keeps getting stuck on the same value occasionally
 This is due to your VRChat client lagging and VRChat not taking that into account between when I send ChatBox values. You can increase the ChatBox value in the settings tab by 100-200 milliseconds to compensate for this
@@ -23,7 +29,7 @@ If you're using Spotify, ensure you have the desktop version and not the Windows
 Some media sources (like a browser) don't expose the time of the media they're playing, and as such means I cannot get the details.
 
 ## I can see the parameters being sent to VRC, but no matter what I do they won't update on my avatar
-Close VRChat. Go to `C:\Users\USER\AppData\LocalLow\VRChat\VRChat` and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar
+Close VRChat. Go to where VRChat is installed and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar
 
 ## My HardwareStats usage is different from Task Manager
 Task Manager rounds values. The library I use for gathering hardware statistics is more accurate.
