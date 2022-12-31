@@ -30,7 +30,7 @@ If you're using Spotify, ensure you have the desktop version and not the Windows
 
 Some media sources (like a browser) don't expose the time of the media they're playing, and as such means I cannot get the details.
 
-### Parameters being received by VRC in the OSC debug menu, but no matter what I do they won't update on my avatar
+### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
 Close VRChat. Go to where VRChat is installed and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar.
 
 ### My HardwareStats usage is different from Task Manager
