@@ -23,21 +23,27 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 ## Specific Issues
 
 ### My ChatBox keeps getting stuck on the same value occasionally
-This is due to your VRChat client lagging and VRChat not taking that into account between when I send ChatBox values. You can increase the ChatBox value in the settings tab by 100-200 milliseconds to compensate for this.
+This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
 
-### My media time isn't showing
-If you're using Spotify, ensure you have the desktop version and not the Windows store version.
+### Media is refusing to connect to Spotify
+Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) version and not the Windows Store version.
 
-Some media sources (like a browser) don't expose the time of the media they're playing, and as such means I cannot get the details.
+### Media time isn't showing or is stuck at 00:00
+Some media sources like a browser don't expose the time of the media they're playing, and means I cannot get the details.
 
 ### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
-Close VRChat. Go to where VRChat is installed and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar. You may need to re-enable OSC for your avatar through your action menu: Options -> OSC -> Enable.
+Close VRChat. Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar. You may need to re-enable OSC for your avatar through your action menu: Options -> OSC -> Enable.
 
 ### My HardwareStats usage is different from Task Manager
 Task Manager rounds values. The library I use for gathering hardware statistics is more accurate.
+
+### My CPU usage is far lower than it should be
+I take the total CPU usage for your entire computer. Since VRChat is single-cored, it may show as 100% usage on that core but only 5% usage total.
 
 ### My CPU usage is stuck at 0
 VRCOSC needs to be ran as administrator to get your CPU usage.
 
 ### VRCOSC keeps saying it's failing to update
 If you're on the latest update this means that it cannot contact GitHub's servers for whatever reason. You can ignore the error. It should stop happening in around an hour.
+
+If you're on a previous version that's very outdated (for example, 5+ versions), then you can re-install VRCOSC using the notification prompt in the app.
