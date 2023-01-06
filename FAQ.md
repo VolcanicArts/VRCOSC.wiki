@@ -28,6 +28,9 @@ This is due to your VRChat client lagging and VRChat not taking that into accoun
 ### Media is refusing to connect to Spotify
 Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) version and not the Windows Store version.
 
+Also ensure that you have the following setting enabled:
+![image](https://user-images.githubusercontent.com/29819296/211019070-d74e70c6-55d2-4000-ad9f-34f4054c4108.png)
+
 ### Media time isn't showing or is stuck at 00:00
 Some media sources like a browser don't expose the time of the media they're playing, and means I cannot get the details.
 
