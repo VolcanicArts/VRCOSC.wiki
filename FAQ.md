@@ -17,8 +17,9 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 ## Things to try first
 1) Ensuring that OSC is enabled through your action menu: Options -> OSC -> Enable
 2) Ensuring that your OSC config has been reset: Options -> OSC -> Reset Config
-3) Restarting VRChat
-4) Restarting VRCOSC
+3) Change worlds. This can restart the OSC server
+4) Restarting VRChat
+5) Restarting VRCOSC
 
 ## Specific Issues
 
