@@ -44,8 +44,8 @@ Task Manager rounds values. The library I use for gathering hardware statistics 
 ### My CPU usage is far lower than it should be
 I take the total CPU usage for your entire computer. Since VRChat is single-cored, it may show as 100% usage on that core but only 5% usage total.
 
-### My CPU usage is stuck at 0
-VRCOSC needs to be ran as administrator to get your CPU usage.
+### My CPU temp is stuck at 0
+VRCOSC needs to be ran as administrator to get your CPU temp.
 
 ### VRCOSC keeps saying it's failing to update
 If you're on the latest update this means that it cannot contact GitHub's servers for whatever reason. You can ignore the error. It should stop happening in around an hour.
