@@ -20,6 +20,7 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 3) Change worlds. This can restart the OSC server
 4) Restarting VRChat
 5) Restarting VRCOSC
+6) Ensuring your VPN is disabled
 
 ## Specific Issues
 
