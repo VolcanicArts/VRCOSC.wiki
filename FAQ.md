@@ -52,3 +52,13 @@ VRCOSC needs to be ran as administrator to get your CPU temp.
 If you're on the latest update this means that it cannot contact GitHub's servers for whatever reason. You can ignore the error. It should stop happening in around an hour.
 
 If you're on a previous version that's very outdated (for example, 5+ versions), then you can re-install VRCOSC using the notification prompt in the app.
+
+### VRCOSC has a bunch of green lines
+If VRCOSC looks like this:
+
+<img src="https://user-images.githubusercontent.com/29819296/212423061-d683955e-4445-47b3-9e01-8b3b60cfd77f.png" width=25% height=25%>
+
+You need to disable your iGPU:
+
+<img src="https://user-images.githubusercontent.com/29819296/212423137-fc4ef7d9-9fe9-4e02-a4a8-bc6975bf6e77.png" width=50% height=50%>
+
