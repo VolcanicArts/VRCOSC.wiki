@@ -25,6 +25,7 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 ## Specific Issues
 
 ### My ChatBox keeps getting stuck on the same value occasionally
+### My quick menu says I've been timed out for spam
 This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
 
 ### Media is refusing to connect to Spotify
