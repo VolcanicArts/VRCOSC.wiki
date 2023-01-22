@@ -1,6 +1,16 @@
 # Notes
 Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnModuleStart` event.
 
+# Templates
+
+Templates are available through the use of NuGet. Running the following command will install the template
+
+`dotnet new install VolcanicArts.VRCOSC.Templates`
+
+Next you can create a new project for your module where the project name is the module name.
+
+`dotnet new VRCOSCModuleDefault -n MODULENAME`
+
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
