@@ -3,7 +3,7 @@ Every module class is instantiated when VRCOSC is started. So if you have a modu
 
 # Templates
 
-Templates are available through the use of NuGet. Running the following command will install the template
+Templates are available through the use of NuGet. Running the following in a command prompt will install the template
 
 `dotnet new install VolcanicArts.VRCOSC.Templates`
 
