@@ -26,6 +26,7 @@ All modules are provided with a set of properties to override which define the m
     public virtual ModuleType ModuleType => ModuleType.General;
     public virtual string Prefab => string.Empty;
     protected virtual TimeSpan DeltaUpdate => TimeSpan.MaxValue;
+    protected virtual bool ShouldUpdateImmediately => true;
 ```
 
 Above is the metadata defined for a default module. Note that these are default settings and are already defined for you if you don't need to override one or more of the properties.
@@ -39,14 +40,17 @@ A customisable description of your module. Keep this short, it gets displayed on
 ### Author
 Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
 
+### ModuleType
+For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, make a post in the `module-development` forum in the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be happy to add it.
+
 ### Prefab
 If this module is associated with a prefab, and if so the name of the unitypackage.
 
 ### DeltaUpdate
 This changes the duration between `OnModuleUpdate` calls. When set to `TimeSpan.MaxValue`, update calls are disabled, so if you're using `OnModuleUpdate` make sure to set this to a sensible TimeSpan that corresponds to what your module is doing.
 
-### ModuleType
-For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, make a post in the `module-development` forum in the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be happy to add it.
+### ShouldUpdateImmediately
+Whether the OnModuleUpdate method should be ran once right after the module has started.
 
 # Section 2 - Attributes
 Attributes of a module are the settings and parameters. Settings allow the user to customise any settings you require for your module, and parameters are what get sent to and received from VRChat
@@ -131,4 +135,4 @@ The update event occurs once right after [ModuleStart](https://github.com/Volcan
 The stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start)
 
 ### Avatar Change
-The avatar change event occurs whenever a user enters a new avatar. This also occurs when a user loads into a world after starting the game (as they've technically changed avatar). Bear in mind that if the user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into.
+The avatar change event occurs whenever a user enters a new avatar or when a user loads into a world. Bear in mind that if a user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into. The avatar ID is passed through this method for use.
