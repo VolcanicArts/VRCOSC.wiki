@@ -11,6 +11,10 @@ Next you can create a new project for your module where the project name is the 
 
 `dotnet new VRCOSCModuleDefault -n MODULENAME`
 
+# Testing
+
+Build your custom module as a DLL. Drag the DLL into `%appdata%/VRCOSC/custom`. (Re)start VROCSC
+
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
