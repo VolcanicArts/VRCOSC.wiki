@@ -21,6 +21,7 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 4) Restarting VRChat
 5) Restarting VRCOSC
 6) Ensuring your VPN is disabled
+7) As a last resort, restarting your PC can fix certain VRChat and Windows issues
 
 ## Specific Issues
 
