@@ -1,3 +1,11 @@
+# This page is now outdated. ChatBoxV3 has been released
+
+
+
+
+
+
+
 # ChatBox Logic
 
 VRCOSC uses custom ChatBox logic to display all your enabled modules (that have ChatBox functionality) in VRChat's ChatBox. Below is the logic for how they work so you can gain some understanding and take advantage of its features to get the ChatBox displaying what you want, when you want.
