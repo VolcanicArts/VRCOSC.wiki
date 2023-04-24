@@ -1,10 +1,4 @@
-# This page is now outdated. ChatBoxV3 has been released
-
-
-
-
-
-
+# This page is now deprecated. [ChatBoxV3](https://github.com/VolcanicArts/VRCOSC/wiki/ChatBox-V3) has been released
 
 # ChatBox Logic
 
