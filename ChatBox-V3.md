@@ -4,10 +4,19 @@ ChatBox V3 is the culmination of feedback and suggestions from the community. It
 
 While going through this guide do note that you can enable and run modules and then switch to the ChatBox screen to get a live preview in-game of what the ChatBox is doing.
 
-If the explanation or examples don't make sense to you feel free to reach out on the Discord server and I'll be more than happy to run you through how it all works so that you can achieve what you want.
+## If you need help
+
+If the explanation or examples don't make sense to you feel free to reach out on the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be more than happy to run you through how it all works so that you can achieve what you want.
+
+# Quick Start
 
 ## Default Timeline
 When starting the app from version 2023.423.0 onwards, you will be setup with the default Timeline. Any edits you make to the Timeline will then be saved. The default Timeline is aimed at trying to make ChatBox V3 behave the same as ChatBox V2 if no customisation was done to either systems.
+
+## Simple Edits
+You can make simple edits to any of the default clips by clicking on them and altering their formats.
+
+# Docs
 
 ## Timeline
 The Timeline is the main feature of ChatBox V3 as it allows you to customise when and how Clips interact with each other and the ChatBox in-game.
