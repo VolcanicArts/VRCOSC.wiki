@@ -4,11 +4,19 @@ ChatBox V3 is the culmination of feedback and suggestions from the community. It
 
 While going through this guide do note that you can enable and run modules and then switch to the ChatBox screen to get a live preview in-game of what the ChatBox is doing.
 
+## Keywords
+- Timeline - The bottom half of the screen where all Clips are kept
+- Layer - A single part of the Timeline. 6 layers are stacked on top of each other to make the Timeline
+- Clip - A single part of a Layer that is associated with modules. Represented by a rectangle. Can be dragged and resized horizontally and moved up and down by right clicking
+
 ## If you need help
 
 If the explanation or examples don't make sense to you feel free to reach out on the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be more than happy to run you through how it all works so that you can achieve what you want.
 
+<br/><br/>
 # Quick Start
+
+For the majority of people the default Timeline will work fine with your chosen enabled modules. Timeline edits can be made by right clicking on the Clips (the rectangles in the bottom half of the screen) to delete Clips. Right clicking an empty space in the Timeline will let you create a Clip. Improvements to the movement and management of Clips will come in the future.
 
 ## Default Timeline
 When starting the app from version 2023.423.0 onwards, you will be setup with the default Timeline. Any edits you make to the Timeline will then be saved. The default Timeline is aimed at trying to make ChatBox V3 behave the same as ChatBox V2 if no customisation was done to either systems.
@@ -16,7 +24,10 @@ When starting the app from version 2023.423.0 onwards, you will be setup with th
 ## Simple Edits
 You can make simple edits to any of the default clips by clicking on them and altering their formats.
 
+<br/><br/>
 # Docs
+
+The following subsections are an explanation of how ChatBoxV3 works. I've tried my best to explain it as simply as possible but feedback is always welcomed, and as always if you're confused you can join the [Discord Server](https://discord.gg/vj4brHyvT5) and ask for help.
 
 ## Timeline
 The Timeline is the main feature of ChatBox V3 as it allows you to customise when and how Clips interact with each other and the ChatBox in-game.
@@ -57,21 +68,28 @@ This is because Clock only has a single default state.
 However, if any module you have ticked in the "Select Modules" are is disabled in the module listing screen, the states that contain that module will be filtered out by the "Show relevant states only" button. Unticking this will show you all the generated states however it's recommended to keep this ticked as it shows you how the Clip will behave when it's running based on the enabled modules in the listing screen.
 
 ### Validation
-As mentioned earlier, Clips are evalulated for their validity at the Timeline's current time. The following steps are done to evaluate a clip:
+As mentioned earlier, Clips are evaluated for their validity at the Timeline's current time. The following steps are done to evaluate a clip:
 - Is the Clip Enabled?
 - Is the Clip covering the Timeline's current time?
 - Is there currently a triggered event that is ticked **OR** are all the modules that are associated with a clip in a state that is ticked?
 
 If a Clip is deemed invalid then the ChatBox will check the next priority down for a valid Clip. If no valid Clips are found, the ChatBox will be cleared.
 
-This evalulation step is done based on the ChatBox Time Span setting in the settings screen. VRC's default is every 1.5 seconds.
+This evaluation step is done based on the ChatBox Time Span setting in the settings screen. VRC's default is every 1.5 seconds.
 
-## Example Setups
+<br/><br/>
+# Example Setups
 
 ### Media - Now Playing Event
-In this example, you can see that the Media - Now Playing format will only be put into the ChatBox if the Now Playing event occurs, and will be shown for 5 seconds. The Media Clip covers the entire Timeline to allow this event to be triggered any time.
+In this example, you can see that the "Media - Now Playing" format will only be put into the ChatBox if the "Media - Now Playing" event occurs, and will be shown for 5 seconds. The "Media" Clip covers the entire Timeline to allow this event to be triggered any time.
 ![Image](https://user-images.githubusercontent.com/29819296/234063323-3832004f-b193-4950-bd9b-925fb3fe8bd8.png)
 
 ### Multiple Clips
-In this example, there are 4 Clips. As the AFK state only occurs when VRC's isAFK animator parameter is set to true, this means that as long as you aren't AFK the unticked Not AFK state is used and so the "AFK" Clip is marked as invalid. This then goes down the priority list into the "Media Event" Clip (see above for how that's setup). If the Media - Now Playing event isn't occuring, the "Media Event" Clip is also marked as invalid. That means that the "Clock" and "Weather" Clips are the only ones left and will show for 9 seconds each one after the other before the ChatBox is then cleared for the remaining 42 seconds (Remembering that if either the Media - Now Playing event occurs or I go AFK then the ChatBox shows them as they are higher priorities)
+In this example, there are 4 Clips.
+
+As the AFK state only occurs when VRC's isAFK animator parameter is set to true, this means that if you aren't AFK in-game the "Not AFK" state is used. Because the "Not AFK" state is unticked the "AFK" Clip is marked as invalid.
+
+This then goes down the priority list into the "Media Event" Clip (see above for how that's setup). If the "Media - Now Playing" event isn't occurring, the "Media Event" Clip is also marked as invalid.
+
+That means that the "Clock" and "Weather" Clips are the only ones left and will show for 9 seconds each one after the other before the ChatBox is then cleared for the remaining 42 seconds (Remembering that if either the "Media - Now Playing" event occurs or I go AFK then the ChatBox shows them as they are higher priorities and their respective Clips become valid)
 ![Image2](https://user-images.githubusercontent.com/29819296/234063433-6ca6bf38-01da-4de6-8f34-2f9882073ff6.png)
