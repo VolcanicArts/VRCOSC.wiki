@@ -88,9 +88,9 @@ In this example, you can see that the "Media - Now Playing" format will only be 
 ### Multiple Clips
 In this example, there are 4 Clips.
 
-As the AFK state only occurs when VRC's isAFK animator parameter is set to true, this means that if you aren't AFK in-game the "Not AFK" state is used. Because the "Not AFK" state is unticked the "AFK" Clip is marked as invalid.
+As the AFK state only occurs when VRC's AFK animator parameter is set to true, this means that if you aren't AFK in-game the "Not AFK" state is used. Because the "Not AFK" state is unticked the "AFK" Clip is marked as invalid.
 
-This then goes down the priority list into the "Media Event" Clip (see above for how that's setup). If the "Media - Now Playing" event isn't occurring, the "Media Event" Clip is also marked as invalid.
+This then goes down the priority list into the "Media" Clip (see above for how that's setup). If the "Media - Now Playing" event isn't occurring, the "Media" Clip is also marked as invalid.
 
 That means that the "Clock" and "Weather" Clips are the only ones left and will show for 9 seconds each one after the other before the ChatBox is then cleared for the remaining 42 seconds (Remembering that if either the "Media - Now Playing" event occurs or I go AFK then the ChatBox shows them as they are higher priorities and their respective Clips become valid)
 ![image](https://user-images.githubusercontent.com/29819296/235316447-a0b373fe-b112-448b-bb15-4a2cd59187ee.png)
