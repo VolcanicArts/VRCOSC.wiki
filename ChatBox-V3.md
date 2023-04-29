@@ -82,7 +82,8 @@ This evaluation step is done based on the ChatBox Time Span setting in the setti
 
 ### Media - Now Playing Event
 In this example, you can see that the "Media - Now Playing" format will only be put into the ChatBox if the "Media - Now Playing" event occurs, and will be shown for 5 seconds. The "Media" Clip covers the entire Timeline to allow this event to be triggered any time.
-![Image](https://user-images.githubusercontent.com/29819296/234063323-3832004f-b193-4950-bd9b-925fb3fe8bd8.png)
+![image](https://user-images.githubusercontent.com/29819296/235316395-6e27a6ab-429a-45af-a9f3-89c02e2dfcba.png)
+
 
 ### Multiple Clips
 In this example, there are 4 Clips.
@@ -92,4 +93,4 @@ As the AFK state only occurs when VRC's isAFK animator parameter is set to true,
 This then goes down the priority list into the "Media Event" Clip (see above for how that's setup). If the "Media - Now Playing" event isn't occurring, the "Media Event" Clip is also marked as invalid.
 
 That means that the "Clock" and "Weather" Clips are the only ones left and will show for 9 seconds each one after the other before the ChatBox is then cleared for the remaining 42 seconds (Remembering that if either the "Media - Now Playing" event occurs or I go AFK then the ChatBox shows them as they are higher priorities and their respective Clips become valid)
-![Image2](https://user-images.githubusercontent.com/29819296/234063433-6ca6bf38-01da-4de6-8f34-2f9882073ff6.png)
+![image](https://user-images.githubusercontent.com/29819296/235316447-a0b373fe-b112-448b-bb15-4a2cd59187ee.png)
