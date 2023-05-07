@@ -13,6 +13,12 @@ While going through this guide do note that you can enable and run modules and t
 
 If the explanation or examples don't make sense to you feel free to reach out on the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be more than happy to run you through how it all works so that you can achieve what you want.
 
+## Formatting
+
+The each format for a state or event can have the following keys to aid with formatting:
+- /n - Adds a new line using the previous method of padding with spaces, but this automatically calculates the correct number of spaces dynamically
+- /v - Adds a new line using the newline terminator which saves on character spaces but shrinks the width of the ChatBox in-game to the maximum line width
+
 <br/><br/>
 # Quick Start
 
