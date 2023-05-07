@@ -15,7 +15,7 @@ If the explanation or examples don't make sense to you feel free to reach out on
 
 ## Formatting
 
-The each format for a state or event can have the following keys to aid with formatting:
+Each format for a state or event can have the following keys to aid with formatting:
 - /n - Adds a new line using the previous method of padding with spaces, but this automatically calculates the correct number of spaces dynamically
 - /v - Adds a new line using the newline terminator which saves on character spaces but shrinks the width of the ChatBox in-game to the maximum line width
 
