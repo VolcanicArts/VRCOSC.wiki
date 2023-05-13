@@ -26,7 +26,7 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 ## Specific Issues
 
 ### My quick menu says I've been timed out for spam
-This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. VRChat has a default limit of 1500 milliseconds. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
+This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. VRChat has a default minimum of 1500 milliseconds. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
 
 ### Media is refusing to connect to Spotify
 Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) version and not the Windows Store version.
