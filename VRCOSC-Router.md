@@ -6,7 +6,7 @@ Below are some examples of how to setup common apps with VRCOSC Router.
 ## VRCFaceTracking
 VRCOSC's Router
 
-![image](https://user-images.githubusercontent.com/29819296/234067010-392cef03-050e-446c-9848-7ea23c6d899d.png)
+![image](https://github.com/VolcanicArts/VRCOSC/assets/29819296/c7cac0ad-d4f8-4756-b8f7-850684610d0e)
 
 VRCFaceTracking's Settings
 
