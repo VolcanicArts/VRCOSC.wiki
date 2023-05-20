@@ -6,8 +6,8 @@ While going through this guide do note that you can enable and run modules and t
 
 ## Keywords
 - Timeline - The bottom half of the screen where all Clips are kept
-- Layer - A single part of the Timeline. 6 layers are stacked on top of each other to make the Timeline
-- Clip - A single part of a Layer that is associated with modules. Represented by a rectangle. Can be dragged and resized horizontally and moved up and down by right clicking
+- Layer - A single part of the Timeline. 8 layers are stacked make the Timeline
+- Clip - A single part of a Layer that is associated with modules. Can be dragged and resized horizontally and moved up and down by right clicking
 
 ## If you need help
 
@@ -18,6 +18,12 @@ If the explanation or examples don't make sense to you feel free to reach out on
 Each format for a state or event can have the following keys to aid with formatting:
 - /n - Adds a new line using the previous method of padding with spaces, but this automatically calculates the correct number of spaces dynamically
 - /v - Adds a new line using the newline terminator which saves on character spaces but shrinks the width of the ChatBox in-game to the maximum line width
+
+## Importing/Exporting Configs
+
+The ChatBox V3 config can be found at `%appdata%/VRCOSC` and given to people so they can have your ChatBox V3 setup. They can paste the config file and restart VRCOSC to load it up.
+
+Inside the chatbox-configs forum channel in the [Discord Server](https://discord.gg/vj4brHyvT5) some users have shared their configs for ChatBox V3. 
 
 <br/><br/>
 # Quick Start
@@ -39,12 +45,12 @@ The following subsections are an explanation of how ChatBoxV3 works. I've tried 
 The Timeline is the main feature of ChatBox V3 as it allows you to customise when and how Clips interact with each other and the ChatBox in-game.
 
 ### Creating Clips
-The Timeline has 6 layers, also known as priorities. Right clicking on a layer will give you the option to create a new Clip on that layer. The new Clip will fill the empty space between other clips, or between the bounds of the Timeline.
+The Timeline has 8 layers, also known as priorities. Right clicking on a layer will give you the option to create a new Clip on that layer. The new Clip will fill the empty space between other clips, or between the bounds of the Timeline.
 
 You can drag a Clip left and right on the layer, and right clicking on a Clip will give you the option to move the Clip up or down a layer, or delete it. Do note that you can only move a Clip up or down a layer if there is space (Improvements to the Timeline dragging system will come in the future)
 
 ### Timings
-The Timeline lasts 60 seconds (Similar to V2's default settings), whereby every 60 seconds the Timeline will loop back to the start. Clips that are present on the timeline are snapped in intervals of 1 second.
+The Timeline lasts 60 seconds by default (Similar to V2's default settings), whereby every 60 seconds the Timeline will loop back to the start. Clips that are present on the timeline are snapped in intervals of 1 second. You can adjust the length using the control in the centre of the screen
 
 ## Clips
 Clips are a way of managing the text of the ChatBox at a certain point in time, based on evaluation of associated modules' states and events.
