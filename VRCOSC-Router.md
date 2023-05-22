@@ -1,4 +1,3 @@
-# VRCOSC Router
 VRCOSC's router is designed as a replacement for OSCRouter (and other software like it) with proper support for apps that send larger amounts of data (like VRCFaceTracking).
 
 Below are some examples of how to setup common apps with VRCOSC Router.
