@@ -1,6 +1,8 @@
 # Notes
 Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnModuleStart` event.
 
+I also recommend to never instantiate anything in the constructor of the module, rather make the objects you want to instantiate nullable and if they're null in `OnModuleStart` then instantiate them. This will make sure that if a user doesn't run the module but the objects you instantiate throw any exception, the app can still update and module updates can still be received.
+
 # Templates
 
 Templates are available through the use of NuGet. Running the following in a command prompt will install the template
