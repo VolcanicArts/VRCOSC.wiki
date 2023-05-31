@@ -20,7 +20,7 @@ The AssemblyProduct is the name that will be used to display to the user what as
 
 # Testing
 
-Build your custom module as a DLL. Drag the DLL into `%appdata%/VRCOSC/custom`. (Re)start VRCOSC
+Build your custom module as a DLL. Drag the DLL into `%appdata%/VRCOSC/assemblies`. (Re)start VRCOSC
 
 # Section 0 - Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
