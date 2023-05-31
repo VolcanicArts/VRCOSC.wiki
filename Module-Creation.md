@@ -11,6 +11,13 @@ Next you can create a new project for your module where the project name is the 
 
 `dotnet new VRCOSCModuleDefault -n MODULENAME`
 
+# Assembly
+
+To organise your assembly in the listing screen, you need to set a custom AssemblyProduct. In Rider, this can be done here:
+![image](https://github.com/VolcanicArts/VRCOSC/assets/29819296/27961cbf-008a-4acb-879f-48f1131b1ca7)
+
+The AssemblyProduct is the name that will be used to display to the user what assembly your modules are contained in
+
 # Testing
 
 Build your custom module as a DLL. Drag the DLL into `%appdata%/VRCOSC/custom`. (Re)start VRCOSC
@@ -27,8 +34,9 @@ All modules are provided with a set of properties to override which define the m
     public virtual string Title => string.Empty;
     public virtual string Description => string.Empty;
     public virtual string Author => string.Empty;
-    public virtual ModuleType ModuleType => ModuleType.General;
     public virtual string Prefab => string.Empty;
+    public virtual ModuleType ModuleType => ModuleType.General;
+    public virtual IEnumerable<string> Info => new List<string>();
     protected virtual TimeSpan DeltaUpdate => TimeSpan.MaxValue;
     protected virtual bool ShouldUpdateImmediately => true;
 ```
@@ -44,11 +52,14 @@ A customisable description of your module. Keep this short, it gets displayed on
 ### Author
 Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
 
+### Prefab
+If this module is associated with a prefab, and if so the name of the unitypackage.
+
 ### ModuleType
 For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, make a post in the `module-development` forum in the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be happy to add it.
 
-### Prefab
-If this module is associated with a prefab, and if so the name of the unitypackage.
+### Info
+This allows you to define text that appears in the help menu (the question mark on the module listing page). It's meant to be used as a small area to notify users of any extra things they may have to do to work with the parameters listed, but can be used for anything you want to tell the user
 
 ### DeltaUpdate
 This changes the duration between `OnModuleUpdate` calls. When set to `TimeSpan.MaxValue`, update calls are disabled, so if you're using `OnModuleUpdate` make sure to set this to a sensible TimeSpan that corresponds to what your module is doing.
