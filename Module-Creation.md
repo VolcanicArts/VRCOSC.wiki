@@ -119,15 +119,18 @@ A parameter requires an Enum as a key. It's recommended you create an Enum along
 To handle incoming parameters, methods can be overridden:
 
 ```c#
+    protected virtual void OnAnyParameterReceived(VRChatOscData data) { }
     protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
     protected virtual void OnIntParameterReceived(Enum key, int value) { }
     protected virtual void OnFloatParameterReceived(Enum key, float value) { }
 ```
 
+`OnAnyParameterReceived` should not be used unless you absolutely have to as this allows any avatar parameter to enter your module, not just the registered parameters. If you'd like an example, a viable use case is the Counter module.
+
 # Section 3 - Events
 All modules come with default module events. These are separate from events that occur due to OSC. It's important to note that all events are _synchronous_ and if you need to do initialisation of something that will take more than a few microseconds you must use an asynchronous Task to stop the update thread freezing.
 
-Events can be accessed by overriding the `OnModuleStart`, `OnModuleUpdate`, `OnModuleStop`, and `OnAvatarChange` methods.
+Events can be accessed by overriding the `OnModuleStart`, `OnModuleUpdate`, `OnModuleStop`, `OnAvatarChange`, and `OnPlayerUpdate` methods.
 
 ### Module Start
 The start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
@@ -143,3 +146,28 @@ The avatar change event occurs whenever a user enters a new avatar or when a use
 
 ### Player Update
 This is called whenever anything about the player is updated, for example, their AFK parameter. This can be used to trigger module code that only needs to be ran when something happens to the player's client
+
+# Section 4 - ChatBox V3
+
+## Creating Attributes
+To integrate with ChatBox V3 you need to create states, events, and variables.
+
+*ALWAYS* register variables before states/events as this allows you to call `GetVariableFormat()` so your states/events can contain the correctly formatted variables.
+
+Every module that interacts with CBV3 should contain at least 1 state with a key of `default`. If a module only has a single state called `default` then the UI filters out the name to make it cleaner.
+
+To create variables, call `CreateVariable()`. To create states and events, call `CreateState()` and `CreateEvent()` respectively
+
+## Setting Attributes
+
+To set states, call `ChangeStateTo()`. To trigger events, call `TriggerEvent()`. To set variable values, call `SetVariableValue`()
+
+## OnModuleStart
+
+*ALWAYS* call `ChangeStateTo()` with your starting state. If you do not do this then CBV3 will not register your module as ChatBox-enabled until a valid state is set
+
+# Section 5 - Custom Attribute UI
+
+Instead of calling `CreateSetting()` with the intent on adding a simple boolean or int, you can create a custom extension of `ModuleAttribute<T>` or `ModuleAttributeList<T>` and register that. This allows you to create custom UI.
+
+As this isn't a particularly mass use case as the default settings offered will be useful to 99% of people I won't go into great detail here. If you'd like to get a rundown of how custom UI works then please go to the module-development channel on the Discord server and I'll help you as it requires knowledge of the UI framework I use.
