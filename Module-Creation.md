@@ -140,3 +140,6 @@ The stop event occurs when all modules are stopped due to VRChat closing or a us
 
 ### Avatar Change
 The avatar change event occurs whenever a user enters a new avatar or when a user loads into a world. Bear in mind that if a user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into. The avatar ID is passed through this method for use.
+
+### Player Update
+This is called whenever anything about the player is updated, for example, their AFK parameter. This can be used to trigger module code that only needs to be ran when something happens to the player's client
