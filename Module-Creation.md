@@ -3,6 +3,10 @@ Every module class is instantiated when VRCOSC is started. So if you have a modu
 
 I also recommend to never instantiate anything in the constructor of the module, rather make the objects you want to instantiate nullable and if they're null in `OnModuleStart` then instantiate them. This will make sure that if a user doesn't run the module but the objects you instantiate throw any exception, the app can still update and module updates can still be received.
 
+# Repositories
+
+If you host your module on GitHub, tag it with `vrcosc`. This will be used in the future for curated module listing and automatic updates!
+
 # Templates
 
 Templates are available through the use of NuGet. Running the following in a command prompt will install the template
@@ -161,6 +165,8 @@ The avatar change event occurs whenever a user enters a new avatar or when a use
 This is called whenever anything about the player is updated, for example, their AFK parameter. This can be used to trigger module code that only needs to be ran when something happens to the player's client
 
 # Section 4 - ChatBox V3
+
+If you want your module to interface with ChatBox V3, have it extend `ChatBoxModule` instead of `Module`
 
 ## Creating Attributes
 To integrate with ChatBox V3 you need to create states, events, and variables.
