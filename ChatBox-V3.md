@@ -21,7 +21,7 @@ Each format for a state or event can have the following keys to aid with formatt
 
 ## Importing/Exporting Configs
 
-The ChatBox V3 config can be found at `%appdata%/VRCOSC` and given to people so they can have your ChatBox V3 setup. They can paste the config file and restart VRCOSC to load it up.
+Using the in-app Import and Export buttons is recommended, but if they don't work for whatever reason the ChatBox V3 config can be found at `%appdata%/VRCOSC` and given to people so they can have your ChatBox V3 setup. They can paste the config file and restart VRCOSC to load it up.
 
 Inside the chatbox-configs forum channel in the [Discord Server](https://discord.gg/vj4brHyvT5) some users have shared their configs for ChatBox V3. 
 
