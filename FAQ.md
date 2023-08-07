@@ -18,11 +18,11 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 1) Ensuring that OSC is enabled through your action menu: Options -> OSC -> Enable
 2) Ensuring that your OSC config has been reset: Options -> OSC -> Reset Config
 3) Deleting the `OSC` folder located in here: `%appdata%\..\LocalLow\VRChat\VRChat`
-3) Changing worlds
-4) Restarting VRChat
+4) Changing worlds
 5) Restarting VRCOSC
-6) Ensuring your VPN is disabled
-7) As a last resort, restarting your PC can fix certain VRChat and Windows issues
+6) Restarting VRChat
+7) Ensuring your VPN is disabled
+8) As a last resort, restarting your PC can fix certain VRChat and Windows issues
 
 ## Specific Issues
 
