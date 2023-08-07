@@ -39,7 +39,7 @@ Also ensure that you have the following setting enabled:
 Some media sources like a browser don't expose the time of the media they're playing, and means I cannot get the details.
 
 ### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
-Close VRChat. Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder. Open VRChat. This will force VRChat to regenerate the OSC config for your avatar. You may need to re-enable OSC for your avatar through your action menu: Options -> OSC -> Enable.
+Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder, then disable and enable OSC. This will force VRChat to regenerate the OSC config for your avatar.
 
 ### My HardwareStats usage is different from Task Manager
 Task Manager rounds values. The library I use for gathering hardware statistics is more accurate.
