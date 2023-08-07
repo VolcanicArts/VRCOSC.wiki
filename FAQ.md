@@ -17,8 +17,8 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 ## Things to try first
 1) Ensuring that OSC is enabled through your action menu: Options -> OSC -> Enable
 2) Ensuring that your OSC config has been reset: Options -> OSC -> Reset Config
-3) Deleting your OSC folder to force reset the configs: [Guide](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ#parameters-are-being-received-by-vrchat-in-the-osc-debug-menu-but-wont-update-on-my-avatar)
-3) Change worlds. This can restart the OSC server
+3) Deleting the `OSC` folder located in here: `%appdata%\..\LocalLow\VRChat\VRChat`
+3) Changing worlds
 4) Restarting VRChat
 5) Restarting VRCOSC
 6) Ensuring your VPN is disabled
