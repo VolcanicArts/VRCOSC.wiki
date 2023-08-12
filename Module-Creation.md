@@ -173,7 +173,7 @@ To set states, call `ChangeStateTo()`. To trigger events, call `TriggerEvent()`.
 
 *ALWAYS* call `ChangeStateTo()` with your starting state. If you do not do this then CBV3 will not register your module as ChatBox-enabled until a valid state is set
 
-# Section 5 - Custom Attribute UI
+# Custom Attribute UI
 
 Instead of calling `CreateSetting()` with the intent on adding a simple boolean or int, you can create a custom extension of `ModuleAttribute<T>` or `ModuleAttributeList<T>` and register that. This allows you to create custom UI.
 
