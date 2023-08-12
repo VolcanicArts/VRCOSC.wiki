@@ -3,11 +3,12 @@ Every module class is instantiated when VRCOSC is started. So if you have a modu
 
 I also recommend to never instantiate anything in the constructor of the module, rather make the objects you want to instantiate nullable and if they're null in `OnModuleStart` then instantiate them. This will make sure that if a user doesn't run the module but the objects you instantiate throw any exception, the app can still update and module updates can still be received.
 
-# Repositories
+# Hosting
+## Repositories
 
 If you host your module on GitHub, tag it with `vrcosc`. This will be used in the future for curated module listing and automatic updates!
 
-# Templates
+## Templates
 
 Templates are available through the use of NuGet. Running the following in a command prompt will install the template
 
@@ -17,66 +18,51 @@ Next you can create a new project for your module where the project name is the 
 
 `dotnet new VRCOSCModuleDefault -n MODULENAME`
 
-# Assembly
+## Assembly
 
 To organise your assembly in the listing screen, you need to set a custom AssemblyProduct. In Rider, this can be done here:
 ![image](https://github.com/VolcanicArts/VRCOSC/assets/29819296/27961cbf-008a-4acb-879f-48f1131b1ca7)
 
-The AssemblyProduct is the name that will be used to display to the user what assembly your modules are contained in
+The AssemblyProduct is the name that will be used to display to the user what assembly your modules are contained in. This may change in the future.
 
-# Testing
+## Testing
+The custom template already moves your built assembly to the correct folder on build, however if your module requires libraries along side your module, you will need to create a folder inside the assemblies folder. It can be named whatever you want for now, and put your module assembly and dependencies inside there. This tells VRCOSC to load your module in an isolated environment, meaning you can use different versions of a library that may already be present in VRCOSC's SDK. You will need to restart VRCOSC to load the modules.
 
-Build your custom module as a DLL. Drag the DLL into `%appdata%/VRCOSC/assemblies`. (Re)start VRCOSC
-
-# Section 0 - Class name
+# Class name
 The class name when creating a module must explicitly be the title of the module plus `Module`. This is to differentiate the class from anything else that may be inside the framework.
 
 This class name is used when saving data, so if this class name is changed at any point, user data will not be read from storage and they will need to redefine all the settings they may have customised. It is vital this does not get changed, so choose a name that best fits the module's purpose.
 
-# Section 1 - Metadata
-All modules are provided with a set of properties to override which define the metadata of the module.
-
-```c#
-    public virtual string Title => string.Empty;
-    public virtual string Description => string.Empty;
-    public virtual string Author => string.Empty;
-    public virtual string Prefab => string.Empty;
-    public virtual ModuleType ModuleType => ModuleType.General;
-    public virtual IEnumerable<string> Info => new List<string>();
-    protected virtual TimeSpan DeltaUpdate => TimeSpan.MaxValue;
-    protected virtual bool ShouldUpdateImmediately => true;
-```
-
-Above is the metadata defined for a default module. Note that these are default settings and are already defined for you if you don't need to override one or more of the properties.
+# Metadata
+All modules are provided with a set of C# attributes to place on your module class to define the metadata of the module.
 
 ### Title
-The title of the module is what's shown to the user. This can be different from the class name explained before, but in practise it should match as to not cause confusion.
+Defined using `[ModuleTitle(string title)]`. The title of the module is what's shown to the user. This can be different from the class name explained before, but in practise it should match as to not cause confusion.
 
 ### Description
-A customisable description of your module. Keep this short, it gets displayed on the module card in the GUI.
+Defined using `[ModuleDescription(string shortDescription, string? longDescription = null)]`. A short description of your module and an optional longer description.
 
 ### Author
-Your name. Can be your real name, online pseudonym, though we suggest it be your GitHub username.
+Defined using `[ModuleAuthor(string name, string? url = null, string? iconUrl = null)]`. Your name, most commonly your GitHub username. An optional URL to link your GitHub, and an optional icon URL for your icon to be displayed on your module.
+
+### Group
+Defined using `[ModuleGroup(ModuleType type)]`. For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, make a post in the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be happy to add it.
 
 ### Prefab
-If this module is associated with a prefab, and if so the name of the unitypackage.
-
-### ModuleType
-For grouping your module. This is more for organisation than anything else, but allows the user to filter modules a lot easier. If you think your module requires a new module type, make a post in the `module-development` forum in the [Discord Server](https://discord.gg/vj4brHyvT5) and I'll be happy to add it.
+Defined using `[ModulePrefab(string name, string? url = null)`. If this module is associated with a prefab, and if so the name of it, and an optional download URL.
 
 ### Info
-This allows you to define text that appears in the help menu (the question mark on the module listing page). It's meant to be used as a small area to notify users of any extra things they may have to do to work with the parameters listed, but can be used for anything you want to tell the user
+Defined using `[ModuleInfo(string description, string? url = null)]`. This is allowed to be present on the class multiple times allowing for multiple info cards. This allows you to define text that appears in the help menu (the question mark on the module listing page). It's meant to be used as a small area to notify users of any extra things they may have to do to work with the parameters listed, but can be used for anything you want to tell the user.
 
-### DeltaUpdate
-This changes the duration between `OnModuleUpdate` calls. When set to `TimeSpan.MaxValue`, update calls are disabled, so if you're using `OnModuleUpdate` make sure to set this to a sensible TimeSpan that corresponds to what your module is doing.
+### Legacy
+Defined using `[ModuleLegacy(string? legacySerialisedName = null]`. This allows you to migrate from a legacy serialised name if you want to change the class name of a module. This is a last resort as you should *never* need to change the name of a module, but in the event that you do the serialised name of a module is `classnamemodule`. For example, `MediaModule` becomes `mediamodule`. Once you're satisfied that all the users of your module have had their module migrated you can take this attribute off, but it's fine to leave on as VRCOSC will only do a single migration.
 
-### ShouldUpdateImmediately
-Whether the OnModuleUpdate method should be ran once right after the module has started.
+A `legacySerialisedName` of `null` will tell VRCOSC that you don't want to do any legacy migration, which is equivalent to not having the attribute present at all.
 
-# Section 2 - Attributes
-Attributes of a module are the settings and parameters. Settings allow the user to customise any settings you require for your module, and parameters are what get sent to and received from VRChat
+# Attributes
+Attributes of a module are the settings and parameters. Settings allow the user to customise any settings you require for your module, and parameters are what get sent to and received from VRChat. Parameters specifically get registered to ensure that only the parameters you want enter and leave your module to let you not have to worry about filtering, however you can allow any parameter into your module using `OnAnyParameterReceived(ReceivedParameter parameter)` (explained later).
 
-To create attributes, you must call `CreateSetting()` and `CreateParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the HypeRate module.
+To create attributes, you must call `CreateSetting()` and `CreateParameter()` inside the overridden `CreateAttributes()` method. Below is an example taken from the Heartrate module.
 
 ```c#
 public override void CreateAttributes()
@@ -89,7 +75,7 @@ public override void CreateAttributes()
 }
 ```
 
-### Settings
+## Settings
 A setting requires an Enum as a key. It's recommended you create an Enum along the lines of `[ModuleName]Setting` to keep things organised.
 
 Following that is the display name and description of the setting. These are cosmetic and only serve the purpose of describing what the setting does to the user. You have more space with the description that in the module metadata so this can be more in-depth.
@@ -104,24 +90,12 @@ Settings get stored locally on a user's machine under their keys. There are a fe
 - If a user hasn't changed the default value of a setting, and you change the default value, it will reflect on their end
 
 ### Settings Retrieval
-You can access settings by calling the `GetSetting<T>()` method where `T` is the setting's type. This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are not editable at runtime and so you can guarantee that a setting will stay consistent during the duration of the module's uptime.
+You can access settings by calling the `GetSetting<T>()` method where `T` is the setting's type. If your setting is a list, you instead need to call `GetSettingList<T>()` where `T` is the contents of the list.
 
-Setting retrieval can also be useful for metadata.
+This can be done in any of the events (defined below), and it will return the latest value of what the user entered. Settings are editable at runtime so make sure you don't cache settings locally unless you want that type of behaviour.
 
-For example, `DeltaUpdate` can be changed using settings as that property is read on module start. Below is an example taken from the Clock module.
-
-```c#
-    protected override TimeSpan DeltaUpdate => GetSetting<bool>(ClockSetting.SmoothSecond) ? TimeSpan.FromMilliseconds(50) : TimeSpan.FromSeconds(1);
-```
-
-You could also set delta update directly from an integer setting if you wanted the user to have complete customisation.
-
-```c#
-    protected override TimeSpan DeltaUpdate => TimeSpan.FromMilliseconds(GetSetting<int>(ExampleSetting.DeltaUpdate));
-```
-
-### Parameters
-A parameter requires an Enum as a key. It's recommended you create an Enum along the lines of `[ModuleName]Parameter`. Next is the parameter mode. This doesn't affect how the data is sent, but is a contingency to make sure your code works as expected. Next is the parameter's name, and then finally a description.
+## Parameters
+A parameter requires an Enum as a key. It's recommended you create an Enum along the lines of `[ModuleName]Parameter`. Next is the parameter mode; This doesn't affect how the data is sent, but is a contingency to make sure your code works as expected. Next is the parameter's name, and then finally a description.
 
 ```c#
     CreateParameter<bool>(MediaParameter.Play, ParameterMode.ReadWrite, @"VRCOSC/Media/Play", "Play/Pause", @"True for playing. False for paused");
@@ -136,37 +110,51 @@ A parameter requires an Enum as a key. It's recommended you create an Enum along
 To handle incoming parameters, methods can be overridden:
 
 ```c#
-    protected virtual void OnAnyParameterReceived(VRChatOscData data) { }
-    protected virtual void OnBoolParameterReceived(Enum key, bool value) { }
-    protected virtual void OnIntParameterReceived(Enum key, int value) { }
-    protected virtual void OnFloatParameterReceived(Enum key, float value) { }
+    protected virtual void OnAnyParameterReceived(ReceivedParameter parameter) { }
+    // AvatarModule only
+    protected virtual void OnAvatarModuleReceived(AvatarParameter parameter) { }
+    // WorldModule only
+    protected virtual void OnWorldModuleReceived(WorldParameter parameter) { }
 ```
 
 `OnAnyParameterReceived` should not be used unless you absolutely have to as this allows any avatar parameter to enter your module, not just the registered parameters. If you'd like an example, a viable use case is the Counter module.
 
-# Section 3 - Events
+# Events
 All modules come with default module events. These are separate from events that occur due to OSC. It's important to note that all events are _synchronous_ and if you need to do initialisation of something that will take more than a few microseconds you must use an asynchronous Task to stop the update thread freezing.
 
-Events can be accessed by overriding the `OnModuleStart`, `OnModuleUpdate`, `OnModuleStop`, `OnAvatarChange`, and `OnPlayerUpdate` methods.
+Events can be accessed by overriding the `OnModuleStart` and `OnModuleStop` methods. There are avatar specific events which can be accessed by overriding the `OnAvatarChange` and `OnPlayerUpdate` methods.
 
+## General
 ### Module Start
 The start event occurs whenever VRChat is started or a user manually started the modules. This is only called once on start so is the perfect place to do initial setup of anything your module may need to function, but which is dynamic at runtime.
 
-### Module Update
-The update event occurs once right after [ModuleStart](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#modulestart), and then x amount of time later on repeat. The time is defined by the [DeltaUpdate](https://github.com/VolcanicArts/VRCOSC/wiki/Module-Creation#deltaupdate) property in the metadata.
-
 ### Module Stop
-The stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start)
+The stop event occurs when all modules are stopped due to VRChat closing or a user manually stopping the modules. This is only called once on stop so can be used to clear any OSC parameters on a user's avatar and reset local module settings (if they aren't already set to a default in Start).
 
+### Module Update
+To allow your module to have update methods, you define the `[ModuleUpdate]` attribute on any method you'd like to be called at a regular interval. The `ModuleUpdateMode` you provide gives insight into how you'd like the method to update. For example, the `ModuleUpdateMode` of `ChatBox` updates right before the ChatBox evaluates the clips, making it perfect for setting ChatBox data.
+Setting the mode to `Custom` gives you control over if you'd like the update method to update once immediately and an update rate.
+
+## Avatar Specific
 ### Avatar Change
 The avatar change event occurs whenever a user enters a new avatar or when a user loads into a world. Bear in mind that if a user hasn't started VRCOSC before VRChat then you will not receive this event for the first avatar they load into. The avatar ID is passed through this method for use.
 
 ### Player Update
-This is called whenever anything about the player is updated, for example, their AFK parameter. This can be used to trigger module code that only needs to be ran when something happens to the player's client
+This is called whenever anything about the player is updated, for example, their AFK parameter. This can be used to trigger module code that only needs to be ran when something happens to the player's client.
 
-# Section 4 - ChatBox V3
+## World Specific
+World modules are currently not in use
 
-If you want your module to interface with ChatBox V3, have it extend `ChatBoxModule` instead of `Module`
+# Persistence
+Modules have a thing called persistence, where you can save the state of your module so that a user can have persistent data. An example use-case of this is the `CounterModule`
+
+To enable persistence you define the `[ModulePersistent(string serialiseName, string? legacySerialisedName = null)]` on any property (must have `{ get; set; }` present). The property can be public or private. This takes in a serialised name to allow you to rename the property without it affecting the serialisation, and a legacy serialised name to allow you to change the serialised name while migrating from an old name so as not to lose the user's data.
+
+Do note that the persistence loads before `OnModuleStart` and saves after `OnModuleStop` to let you finalise the data if needed, and that the instance is set, meaning any references will be out of date by the time `OnModuleStart` is called, so ensure you only take references in or after your module has started.`
+
+# ChatBox V3
+
+If you want your module to interface with ChatBox V3, have it extend `ChatBoxModule` instead of `AvatarModule`
 
 ## Creating Attributes
 To integrate with ChatBox V3 you need to create states, events, and variables.
