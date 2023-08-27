@@ -21,8 +21,8 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 4) Changing worlds
 5) Restarting VRCOSC
 6) Restarting VRChat
-7) Ensuring your VPN is disabled
-8) As a last resort, restarting your PC can fix certain VRChat and Windows issues
+7) If you use a VPN, ensuring it is disabled
+8) Restarting your PC
 
 ## Specific Issues
 
@@ -35,9 +35,6 @@ Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) versi
 Also ensure that you have the following setting enabled:
 ![image](https://user-images.githubusercontent.com/29819296/211019070-d74e70c6-55d2-4000-ad9f-34f4054c4108.png)
 
-### Media time isn't showing or is stuck at 00:00
-Some media sources like a browser don't expose the time of the media they're playing, and means I cannot get the details.
-
 ### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
 Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder, then disable and enable OSC. This will force VRChat to regenerate the OSC config for your avatar.
 
@@ -49,11 +46,6 @@ I take the total CPU usage for your entire computer. Since VRChat is single-core
 
 ### My CPU temp is stuck at 0
 VRCOSC needs to be ran as administrator to get your CPU temp.
-
-### VRCOSC keeps saying it's failing to update
-If you're on the latest update this means that it cannot contact GitHub's servers for whatever reason. You can ignore the error. It should stop happening in around an hour.
-
-If you're on a previous version that's very outdated (for example, 5+ versions), then you can re-install VRCOSC using the notification prompt in the app.
 
 ### VRCOSC has a bunch of green lines
 If VRCOSC looks like this:
