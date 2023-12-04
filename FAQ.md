@@ -35,6 +35,8 @@ Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) versi
 Also ensure that you have the following setting enabled:
 ![image](https://user-images.githubusercontent.com/29819296/211019070-d74e70c6-55d2-4000-ad9f-34f4054c4108.png)
 
+If both are true, try reinstalling Spotify.
+
 ### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
 Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder, then disable and enable OSC. This will force VRChat to regenerate the OSC config for your avatar.
 
