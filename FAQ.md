@@ -26,6 +26,9 @@ Install: `%appdata%\..\LocalLow\VRChat\VRChat`
 
 ## Specific Issues
 
+### I've done everything above and VRChat still won't receive data
+It's possible Windows has assigned an extra network adapter. Go into your network settings and disable any adapters you're not using to leave just your ethernet/wifi connection
+
 ### My quick menu says I've been timed out for spam
 This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. VRChat has a default minimum of 1500 milliseconds. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
 
