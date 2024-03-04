@@ -6,7 +6,7 @@ I also recommend to never instantiate anything in the constructor of the module,
 # Hosting
 ## Repositories
 
-If you host your module on GitHub, tag it with `vrcosc`. This will be used in the future for curated module listing and automatic updates!
+If you host your module on GitHub, tag it with `vrcosc-module`. This will be used in the future for curated module listing and automatic updates!
 
 ## Templates
 
