@@ -172,7 +172,7 @@ To create variables, call `CreateVariable()`. To create states and events, call 
 
 ## Setting Attributes
 
-To set states, call `ChangeStateTo()`. To trigger events, call `TriggerEvent()`. To set variable values, call `SetVariableValue`()
+To set states, call `ChangeStateTo()`. To trigger events, call `TriggerEvent()`. To set variable values, call `SetVariableValue()`
 
 ## OnModuleStart
 
