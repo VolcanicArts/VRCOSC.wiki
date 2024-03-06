@@ -12,7 +12,9 @@ Logs: `%appdata%\VRCOSC\logs`
 Install: `%localappdata%\VRCOSC`
 
 ### VRChat
-Install: `%appdata%\..\LocalLow\VRChat\VRChat`
+Common Install: `C:\Program Files (x86)\Steam\steamapps\common\VRChat`
+
+Data: `%appdata%\..\LocalLow\VRChat\VRChat`
 
 ## Things to try first
 1) Ensuring that OSC is enabled through your action menu: Options -> OSC -> Enable
@@ -32,6 +34,9 @@ It's possible Windows has assigned an extra network adapter. Go into your networ
 ### My quick menu says I've been timed out for spam
 This is due to your VRChat client lagging and VRChat not taking that into account between when VRCOSC sends ChatBox values. You can increase the `ChatBox Time Span` value in the settings tab by 100-200 milliseconds to compensate for this. VRChat has a default minimum of 1500 milliseconds. If it still occurs, keep increasing the value. Note that if this timeout is only happening for you during loading in or out of worlds that's normal behaviour, since VRChat will commonly lag during those times.
 
+### VRCX is reporting an "address is already in use error" in the log
+This is due to VRChat hanging onto the OSC port. Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete `install.exe`
+
 ### Media is refusing to connect to Spotify
 Ensure you have the [Desktop](https://www.spotify.com/uk/download/windows) version and not the Windows Store version.
 
@@ -41,7 +46,7 @@ Also ensure that you have the following setting enabled:
 If both are true, try reinstalling Spotify.
 
 ### Parameters are being received by VRChat in the OSC debug menu, but won't update on my avatar
-Go to VRChat's [install](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder, then disable and enable OSC. This will force VRChat to regenerate the OSC config for your avatar.
+Go to VRChat's [data](https://github.com/VolcanicArts/VRCOSC/wiki/FAQ/#vrchat) and delete the `OSC` folder, then disable and enable OSC. This will force VRChat to regenerate the OSC config for your avatar.
 
 ### My HardwareStats usage is different from Task Manager
 Task Manager rounds values. The library I use for gathering hardware statistics is more accurate.
