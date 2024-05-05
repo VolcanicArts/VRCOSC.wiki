@@ -35,6 +35,7 @@ When starting the app from version 2023.423.0 onwards, you will be setup with th
 
 ## Simple Edits
 You can make simple edits to any of the default clips by clicking on them and altering their formats.
+If you don't want to show anything that is a part of the default timeline, either disable or remove the clips you don't want,
 
 <br/><br/>
 # Docs
