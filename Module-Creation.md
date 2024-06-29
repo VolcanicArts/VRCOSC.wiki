@@ -1,5 +1,5 @@
 # V2
-V2 of the app is currently in development and has a limited SDK for module creation, but allows for installation of modules inside the app from GitHub releases. You can check it out in the [Discord Server](https://discord.gg/vj4brHyvT5)!
+V2 of the app is currently in development and has a new SDK for module creation which allows for installation of modules inside the app with automatic updates from GitHub releases. You can check it out in the [Discord Server](https://discord.gg/vj4brHyvT5)!
 
 # Notes
 Every module class is instantiated when VRCOSC is started. So if you have a module that has class-wide variables that control states, make sure to reset them in the `OnModuleStart` event.
