@@ -78,3 +78,20 @@ protected override void OnAnyParameterReceived(ReceivedParameter parameter)
 ```
 
 You can also listen for any parameter. Unregistered *and* registered parameters will call this method, and registered parameters will call this before calling `OnRegisteredParameterReceived`, so only use if it you need to. An example of a good use of this is the Counter module, as it listens for any parameter that arrives and if it finds a match for a parameter that a counter needs it can then use the parameter's data to increase the counter's value.
+
+## OSCQuery
+OSCQuery lets you retrieve parameter types and values, allowing you to check types and values without the parameter ever having to change in game.
+
+```c#
+FindParameterType(MyParameters.SomeParameter);
+FindParameterValue(MyParameters.SomeParameter);
+```
+Finding a parameter by using the methods with lookups will attempt to find the type or value using the parameter name that the user may have edited.
+
+```c#
+FindParameterType("SomeParameterName");
+FindParameterValue("SomeParameterName");
+```
+Finding a parameter by using the methods with strings will attempt to find the type or value using the parameter name that's been passed.
+
+If the parameter doesn't exist or OSCQuery isn't working for VRChat, null will be returned.
