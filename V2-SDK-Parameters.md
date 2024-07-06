@@ -1,28 +1,7 @@
-# SDK Docs
-This page outlines all the possible things to do with the V2 SDK.
-
-# Prerequisites
-Below are some things that should be understood before continuing to develop a module, as they're important to understand so that user data isn't lost, and your module functions as expected each time it's imported and loads.
-
-# Tips & Tricks
-VRCOSC will automatically handle VRCFury prefixes for registered parameters. If VRCOSC detects `VF65_MyParameter` it will treat it as if `MyParameter` has arrived. This is important to understand as if there are multiple `MyParameter`s it will trigger the same registered parameter. All this is simply a failsafe for when you're testing though, so make sure to mark your OSC parameters as global if you're using VRCFury. This can be done in a Full Controller by adding a `*` in the first isntance of a global parameter's list.
-
-## Module Flow
-There are 2 methods to keep in mind: `OnPreLoad` and `OnPostLoad`. As the names suggest, `OnPreLoad` happens before the module loads the user's data from disk and begins the loading process to get itself ready to be run. `OnPostLoad` happens after all this.
-
-`OnPreLoad` is where you should define all the static things for the module. E.G, creating the settings, registering the parameters, and setting up any unchanging states, events, and variables for the ChatBox
-
-`OnPostLoad` is generally only used for setting up dynamic things for the module. E.G, creating states, events, and variables for the ChatBox that depend on settings. These must be created each time the module is loaded up, as after all this is complete the ChatBox then loads which first validates that all the data it needs is present, else it will refuse to load.
-
-For a good example of this, you can check the Counter module's code. Since there is a setting to define the counters, `OnPostLoad` is used to create a `Changed` event and `Value` variable for each defined counter.
-
-# Basics
-Below are the very basics of getting started with sending/receiving data to/from VRChat, and handling generic user data.
-
-## Parameters
+# Parameters
 In VRCOSC there are 2 types of parameters, registered and unregistered.
 
-### Registering Parameters
+## Registering Parameters
 Registered parameters are parameters that have a defined lookup (usually denoted by an Enum), so that the user can change the name of the parameter and your module still works fine as the lookup is controlled by you. Any parameter that your module is going to be using on each run should be registered, as this allows the user to customise their setup.
 
 As mentioned above, `OnPreLoad` is where parameters should be registered. I'm going to use an example from the Media module to demonstrate what this looks like.
@@ -53,7 +32,7 @@ Finally, the rest of the method call is metadata, which is the display name and 
 There is also an optional bool at the end to mark a parameter as legacy, meaning it's still available to use but might be removed in the future, so this lets users know to change over to newer parameters else their prefabs might break.
 Note: This may be superceeded by a feature in the works called parameter sets. Keep an eye on V2 updates and the docs for news.
 
-### Sending Parameters
+## Sending Parameters
 To send a parameter, there are 2 methods you can use:
 
 ```c#
@@ -70,7 +49,7 @@ SendParameter("MyNormalParameter", false);
 
 For the above, you can send directly to a parameter using its name. This is not customisable by the user and should be used spareingly when you want to drive a parameter you know will never change.
 
-### Receiving Parameters
+## Receiving Parameters
 To receive a parameter, there are 2 methods to override:
 
 ```c#
