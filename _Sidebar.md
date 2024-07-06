@@ -10,3 +10,4 @@
     * [Getting Started](V2-Getting-Started)
     * [SDK Introduction](V2-SDK-Introduction)
     * [SDK Parameters](V2-SDK-Parameters)
+    * [SDK Settings](V2-SDK-Settings)
